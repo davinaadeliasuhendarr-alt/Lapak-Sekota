@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rapor Usaha | Lapak Sekota</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.hero5{position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:18px;margin:6px 0 14px;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/14px 14px,linear-gradient(135deg,#2F574B,#6A917F)}
+.hero5::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero5>*{position:relative;z-index:1}
+.hero5 .top{display:flex;align-items:center;gap:16px}
+.ring{position:relative;flex:none;width:112px;height:112px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.22)}
+.ring .fg{stroke:#fff;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 38px var(--serif);font-variant-numeric:tabular-nums}
+.badge{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;padding:5px 12px;font-size:12px;font-weight:700}
+.hero5 small{display:block;color:rgba(255,255,255,.9);line-height:1.5;margin-top:8px}
+.panel{background:#fff;border:1px solid #EFEBE4;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 6px 22px rgba(39,51,47,.06)}
+.panel h2{margin:0 0 4px}
+.sk{margin-top:12px}
+.sk .h{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+.sk .t{height:7px;border-radius:99px;background:var(--sel)}
+.sk .t i{display:block;height:100%;width:0;border-radius:99px;background:var(--g);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.sk.low .t i{background:#C98A3B}.sk.low .h b{color:#A9691E}
+.tip{margin-top:14px;background:#FCF1E4;border-radius:14px;padding:11px 12px;font-size:12px;line-height:1.5;color:#7A5016}
+.chh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gr{background:var(--sel);color:var(--g);font:700 11px var(--f);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.cht{display:flex;align-items:flex-end;gap:8px;height:150px;margin:14px 0 6px;padding-top:22px}
+.cht button{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.cht i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--g);opacity:.45;transition:height .8s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.cht button.on i{opacity:1}
+.cht button.part i{background:repeating-linear-gradient(45deg,var(--g),var(--g) 4px,#6A917F 4px,#6A917F 8px)}
+.cht small{font-size:10px;color:var(--mute)}
+.cht button:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:8px}
+.cinfo{font-size:12px;color:var(--mute);min-height:18px}.cinfo b{color:var(--ink)}
+.tl{margin:12px 0 4px;position:relative}
+.tl div{position:relative;display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;font-size:13px;color:var(--mute)}
+.tl div::before{content:"";position:absolute;left:8px;top:20px;bottom:0;width:2px;background:var(--line)}
+.tl div:last-child{padding-bottom:0}.tl div:last-child::before{display:none}
+.tl i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #C9D3CE;background:#fff;box-sizing:border-box}
+.tl .ok{color:var(--ink);font-weight:600}.tl .ok i{background:var(--g);border-color:var(--g)}
+.tl .ok::before{background:var(--g)}
+.tl small{display:block;font-weight:400;color:var(--mute)}
+.plafon{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:8px 0 2px}
+.plafon b{font:700 24px var(--serif);color:var(--g)}
+.dm{font-size:10.5px;text-align:center;margin-top:10px}.dm a{color:var(--mute)}
+.ov{position:fixed;inset:0;background:rgba(20,30,27,.5);display:none;align-items:flex-end;justify-content:center;z-index:80}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:390px;border-radius:24px 24px 0 0;padding:20px;max-height:90vh;overflow:auto;animation:up .3s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+a:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main class="app">
+<h1>Rapor Usaha</h1><p class="sub">Lapak Bu Sari</p>
+
+<div class="hero5"><div class="top"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="fg" cx="50" cy="50" r="42"/></svg><b id="skor">0</b></div>
+  <div><span class="badge" id="label"></span><small id="ringkas"></small></div></div></div>
+
+<div class="panel"><h2>Rincian skor</h2><small>Dari 100, makin tinggi makin dipercaya bank.</small><div id="rinci"></div><div class="tip" id="tip"></div></div>
+
+<div class="panel"><div class="chh"><div><h2>Omzet bulanan (juta Rp)</h2><small>Ketuk batang untuk lihat angkanya</small></div><span class="gr" id="gr"></span></div>
+  <div class="cht" id="cht"></div><div class="cinfo" id="cinfo"></div></div>
+
+<div class="panel"><h2>Ajukan ke bank daerah</h2>
+  <div class="plafon"><small>Perkiraan plafon (estimasi)</small><b>Rp15.000.000</b></div>
+  <div class="tl" id="tl"></div>
+  <div class="dm" id="dm"></div></div>
+
+<a class="btn" href="#" data-act="kirim" id="bKirim">Kirim rapor ke bank</a>
+<a class="btn o" href="#" data-act="salin" style="margin-top:10px">Salin ringkasan</a>
+</main>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<nav class="tabbar" id="tabbar" data-on="rapor"></nav>
+<script src="../js/app.js"></script>
+<script>
+(() => {
+  const nf = n => Math.round(n).toLocaleString("id-ID");
+  // DATA CONTOH: nilai dibaca dari tampilan sebelumnya. Ganti dengan data asli toko.
+  const SKOR = 82, PLAFON = 15000000;
+  const SUB = [["Konsistensi", 88, "Jaga jam buka dan stok tetap rutin tiap minggu."], ["Pertumbuhan", 74, "Coba ikut patungan belanja supaya pesanan naik."], ["Volume pesanan", 80, "Tawarkan paket hemat untuk menambah jumlah pesanan."], ["Rating pembeli", 96, "Pertahankan, balas ulasan pembeli dengan cepat."]];
+  const BLN = ["Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"], OMZET = [9.9, 11, 13, 13.9, 16, 20, 5], PARSIAL = 6;
+  const STEP = ["Rapor terkirim", "Bank meninjau data", "Hasil pengajuan"];
+  const bank = () => S.get("rapor_bank", { step: 1, kirim: false, waktu: "" });
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const label = SKOR >= 80 ? "Sangat layak" : SKOR >= 60 ? "Layak" : "Perlu ditingkatkan";
+
+  function naik(el, to) {
+    if (reduce) { el.textContent = to; return; }
+    const t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+
+  function awal() {
+    $("label").textContent = label;
+    const tinggi = [...SUB].sort((a, b) => b[1] - a[1])[0], rendah = [...SUB].sort((a, b) => a[1] - b[1])[0];
+    $("ringkas").innerHTML = SUB.map(s => s[0] + " " + s[1]).join(" · ") + "<br>Terkuat: " + tinggi[0] + ".";
+    naik($("skor"), SKOR);
+    requestAnimationFrame(() => requestAnimationFrame(() => $("fg").style.strokeDashoffset = 264 * (1 - SKOR / 100)));
+    $("rinci").innerHTML = SUB.map(s => `<div class="sk${s === rendah ? " low" : ""}"><div class="h"><span>${s[0]}</span><b>${s[1]}</b></div><div class="t"><i data-w="${s[1]}"></i></div></div>`).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".t i").forEach(i => i.style.width = i.dataset.w + "%")));
+    $("tip").innerHTML = "<b>Cara naikkan skor:</b> " + rendah[0] + " paling rendah (" + rendah[1] + "). " + rendah[2];
+    const a = OMZET[PARSIAL - 1], b = OMZET[PARSIAL - 2], g = Math.round((a - b) / b * 100);
+    $("gr").textContent = (g >= 0 ? "+" : "") + g + "% dari bulan lalu";
+    const mx = Math.max(...OMZET);
+    $("cht").innerHTML = OMZET.map((v, i) => `<button data-i="${i}" class="${i === PARSIAL - 1 ? "on" : ""}${i === PARSIAL ? " part" : ""}" aria-label="${BLN[i]}: Rp${v} juta"><i style="height:0" data-h="${v / mx * 100}"></i><small>${BLN[i]}</small></button>`).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".cht i").forEach(i => i.style.height = i.dataset.h + "%")));
+    pilih(PARSIAL - 1);
+  }
+  function pilih(i) {
+    document.querySelectorAll(".cht button").forEach((b, k) => b.classList.toggle("on", k === i));
+    $("cinfo").innerHTML = "<b>" + BLN[i] + ": Rp" + OMZET[i].toString().replace(".", ",") + " juta</b>" + (i === PARSIAL ? " (bulan berjalan, belum penuh)" : "");
+  }
+
+  function status() {
+    const b = bank();
+    $("tl").innerHTML = STEP.map((t, i) => `<div class="${i < b.step ? "ok" : ""}"><i></i><span>${t}${i === 0 && b.waktu ? `<small>${b.waktu}</small>` : ""}${i === 2 && b.step >= 3 ? `<small>Disetujui, plafon Rp${nf(PLAFON)}</small>` : ""}</span></div>`).join("");
+    $("dm").innerHTML = b.step < 3 ? `<a href="#" data-act="demo">Demo: majukan status (simulasi)</a>` : "";
+    $("bKirim").textContent = b.kirim ? "Kirim ulang rapor" : "Kirim rapor ke bank";
+  }
+
+  const ringkasan = () => "Rapor Usaha Lapak Bu Sari\nSkor " + SKOR + "/100 (" + label + ")\n" + SUB.map(s => s[0] + " " + s[1]).join(", ") + "\nOmzet " + BLN[PARSIAL - 1] + ": Rp" + OMZET[PARSIAL - 1] + " juta\nPerkiraan plafon: Rp" + nf(PLAFON) + " (estimasi)";
+  const tutup = () => $("ov").classList.remove("on");
+
+  document.addEventListener("click", e => {
+    if (e.target.classList.contains("ov")) return tutup();
+    const c = e.target.closest(".cht button"); if (c) return pilih(+c.dataset.i);
+    const a = e.target.closest("[data-act]"); if (!a) return;
+    e.preventDefault();
+    const act = a.dataset.act;
+    if (act === "kirim") {
+      $("sheet").innerHTML = `<h2 style="font-size:15px;margin:0 0 10px">Kirim rapor ke bank daerah?</h2>
+        <div class="row"><small>Skor usaha</small><b>${SKOR} · ${label}</b></div>
+        <div class="row"><small>Data omzet</small><b>${BLN.length} bulan</b></div>
+        <div class="row"><small>Perkiraan plafon</small><b>Rp${nf(PLAFON)}</b></div>
+        <small style="display:block;margin:10px 0">Plafon masih estimasi. Keputusan akhir ada di bank.</small>
+        <a class="btn" href="#" data-act="yaKirim">Kirim sekarang</a><a class="btn o" href="#" data-act="tutup" style="margin-top:8px">Batal</a>`;
+      $("ov").classList.add("on");
+    }
+    else if (act === "yaKirim") { const b = bank(); S.set("rapor_bank", { ...b, step: Math.max(1, b.step), kirim: true, waktu: "Dikirim " + new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short" }) }); tutup(); status(); toast("Rapor terkirim ke bank"); }
+    else if (act === "tutup") tutup();
+    else if (act === "demo") { const b = bank(); S.set("rapor_bank", { ...b, step: Math.min(3, b.step + 1) }); status(); }
+    else if (act === "salin") navigator.clipboard.writeText(ringkasan()).then(() => toast("Ringkasan disalin"), () => toast("Gagal menyalin ringkasan"));
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") tutup(); });
+  awal(); status();
+})();
+</script>

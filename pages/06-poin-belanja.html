@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poin Belanja | Lapak Sekota</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.hero4{position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:18px;margin:6px 0 14px;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/14px 14px,linear-gradient(135deg,#2F574B,#6A917F)}
+.hero4::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero4>*{position:relative;z-index:1}
+.hero4 .top{display:flex;align-items:flex-end;gap:12px}
+.hero4 .big{font:700 52px/1 var(--serif);color:#fff;font-variant-numeric:tabular-nums}
+.hero4 small{color:rgba(255,255,255,.88);line-height:1.5}
+.tier{display:inline-block;margin-left:auto;background:rgba(255,255,255,.2);border-radius:99px;padding:5px 11px;font-size:11px;font-weight:700;white-space:nowrap}
+.tbar{height:8px;border-radius:99px;background:rgba(255,255,255,.25);margin:14px 0 6px;overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:99px;background:#fff;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.hero4 .tinfo{display:flex;justify-content:space-between;font-size:11px}
+.ci{background:#fff;border:1px solid #EFEBE4;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 6px 22px rgba(39,51,47,.06)}
+.ci .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ci b{font-size:14px}
+.days{display:flex;gap:6px;margin:12px 0}
+.days i{flex:1;height:36px;border-radius:12px;display:grid;place-items:center;font:700 11px var(--f);font-style:normal;background:var(--sel);color:var(--g)}
+.days i.on{background:var(--g);color:#fff}
+.days i.next{border:1.5px dashed var(--g);background:#fff}
+.days i.bonus{background:#FCE9D5;color:#A9691E}
+.days i.bonus.on{background:#A9691E;color:#fff}
+.kal{background:#fff;border:1px solid #EFEBE4;border-radius:20px;padding:14px;margin-bottom:14px}
+.kal input[type=text]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font:14px var(--f);background:#fff;margin:10px 0 8px;box-sizing:border-box}
+.kal label{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+.kal .hasil{margin-top:10px;background:var(--sel);color:var(--g);border-radius:14px;padding:10px 12px;font-size:12px}
+.kal .hasil b{font:700 18px var(--serif)}
+.vc{position:relative;background:#fff;border:1px solid #EFEBE4;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 6px 22px rgba(39,51,47,.06)}
+.vc.siap{border-color:#B7CFC3}
+.vc .pill{display:inline-block;margin-right:8px;background:var(--pink,#F8E8EB);color:#B8667A;font:700 10px var(--f);padding:3px 8px;border-radius:99px;vertical-align:middle}
+.vc .bar{margin:12px 0 8px}
+.vc .cek{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.vc .btn.dim{opacity:.55}
+.mine{border:1.5px dashed #B7CFC3;border-radius:16px;padding:12px;margin-bottom:10px;background:#F4F8F6;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mine code{font:700 14px/1 ui-monospace,Menlo,monospace;letter-spacing:.5px;color:var(--g)}
+.mine small{display:block;margin-bottom:4px}
+.mine a{font-size:11px;font-weight:700;color:var(--g);text-decoration:none}
+.mine.pop{animation:pop .5s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #F1EDE6}
+.rw:first-of-type{border-top:0}
+.rw small{display:block}.rw .tgl{font-size:10.5px;color:var(--mute)}
+.ov{position:fixed;inset:0;background:rgba(20,30,27,.5);display:none;align-items:flex-end;justify-content:center;z-index:80}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:390px;border-radius:24px 24px 0 0;padding:20px;max-height:90vh;overflow:auto;animation:up .3s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+a:focus-visible,input:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main class="app">
+<h1>Poin Belanja Lokal</h1><p class="sub">Belanja dari tetangga, dapat poin</p>
+
+<div class="hero4" id="hero"></div>
+<div class="ci" id="ci"></div>
+
+<div class="kal"><b>Hitung poin belanjamu</b><br><small>1 poin tiap Rp1.000 belanja. 2x lipat jika toko dalam radius 1 km.</small>
+  <input type="text" id="kNom" inputmode="numeric" placeholder="Contoh: 85.000" aria-label="Nominal belanja">
+  <label><input type="checkbox" id="kDekat"> Toko dalam radius 1 km</label>
+  <div class="hasil" id="kHasil">Isi nominal belanja untuk melihat perkiraan poin.</div></div>
+
+<div id="saya"></div>
+<h2>Tukar voucher</h2>
+<div id="voucher"></div>
+<div class="card"><h2>Riwayat poin</h2><div id="riwayat"></div></div>
+</main>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+<nav class="tabbar" id="tabbar" data-on="poin"></nav>
+<script src="../js/app.js"></script>
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nf = n => Math.round(n).toLocaleString("id-ID");
+  // DATA: saldo awal & riwayat awal sama seperti versi sebelumnya
+  const VOUCHER = [
+    { id: "v5",  nama: "Diskon Rp5.000",             biaya: 100, hint: "Berlaku untuk semua toko" },
+    { id: "v10", nama: "Diskon 10% (maks Rp20.000)", biaya: 200, hint: "Cocok untuk belanja besar" }
+  ];
+  const TIER = [["Warga Baru", 0], ["Tetangga Akrab", 200], ["Warga Setia", 500], ["Sesepuh Lapak", 1000]];
+  const AWAL = [{ t: "Bonus bergabung", p: 120 }, { t: "Belanja lokal", p: 24 }, { t: "Tukar diskon Rp5.000", p: -100 }];
+  const tgl = () => new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+  const hari = () => new Date().toISOString().slice(0, 10);
+  const saldo = () => S.get("poin_saldo", 120);
+  const riwayat = () => S.get("poin_riwayat", AWAL);
+  const saya = () => S.get("poin_voucher", []);
+  const streak = () => S.get("poin_streak", { last: "", n: 0 });
+  const total = () => riwayat().filter(r => r.p > 0).reduce((t, r) => t + r.p, 0);
+  const tambah = (t, p) => { S.set("poin_saldo", saldo() + p); S.set("poin_riwayat", [{ t, p, d: tgl() }, ...riwayat()]); };
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let cur = null;
+
+  function hitung(el, to) {
+    const from = +el.dataset.v || 0; el.dataset.v = to;
+    if (reduce || from === to) { el.textContent = nf(to); return; }
+    const t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / 700); el.textContent = nf(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+
+  function render() {
+    const s = saldo(), tt = total();
+    let i = TIER.length - 1; while (i > 0 && tt < TIER[i][1]) i--;
+    const nxt = TIER[i + 1], pct = nxt ? Math.min(100, (tt - TIER[i][1]) / (nxt[1] - TIER[i][1]) * 100) : 100;
+    $("hero").innerHTML = `<div class="top"><div class="big" id="saldo">${nf(+($("saldo") || {dataset:{}}).dataset.v || 0)}</div><small>poin kamu</small><span class="tier">${TIER[i][0]}</span></div>
+      <div class="tbar"><i style="width:${pct}%"></i></div>
+      <div class="tinfo"><small>${nxt ? "Kurang " + nf(nxt[1] - tt) + " poin lagi jadi " + nxt[0] : "Level tertinggi tercapai"}</small><small>${nf(tt)} poin terkumpul</small></div>`;
+    hitung($("saldo"), s);
+
+    const st = streak(), udah = st.last === hari(), n = udah ? st.n : st.n % 7;
+    $("ci").innerHTML = `<div class="hd"><div><b>Absen harian</b><br><small>${udah ? "Sudah absen hari ini. Sampai besok!" : "Absen tiap hari, hari ke-7 dapat bonus besar."}</small></div>
+      <a class="btn s ${udah ? "o" : "y"}" href="#" data-act="absen" ${udah ? 'style="opacity:.55"' : ""}>${udah ? "Selesai" : "Absen +5"}</a></div>
+      <div class="days">${Array.from({ length: 7 }, (_, j) => `<i class="${j < n ? "on" : j === n && !udah ? "next" : ""}${j === 6 ? " bonus" : ""}">${j === 6 ? "+20" : "+5"}</i>`).join("")}</div>`;
+
+    const mine = saya();
+    $("saya").innerHTML = mine.length ? `<h2>Voucher saya</h2>` + mine.map((v, k) => `<div class="mine${v.baru ? " pop" : ""}"><div><small>${esc(v.nama)}</small><code>${esc(v.kode)}</code></div><a href="#" data-salin="${esc(v.kode)}">Salin</a></div>`).join("") : "";
+    S.set("poin_voucher", mine.map(v => ({ ...v, baru: false })));
+
+    $("voucher").innerHTML = VOUCHER.map(v => {
+      const ok = s >= v.biaya, kurang = v.biaya - s;
+      return `<div class="vc${ok ? " siap" : ""}"><div class="row"><div><b>${esc(v.nama)}</b><br><small>${esc(v.hint)}</small></div>
+        <a class="btn s ${ok ? "y" : "o dim"}" href="#" data-tukar="${v.id}">Tukar</a></div>
+        <div class="bar"><i style="width:${Math.min(100, s / v.biaya * 100)}%"></i></div>
+        <div class="cek"><span>${nf(v.biaya)} poin</span><span>${ok ? "Poinmu cukup" : "Kurang " + nf(kurang) + " poin"}</span></div></div>`;
+    }).join("");
+
+    $("riwayat").innerHTML = riwayat().map(r => `<div class="rw"><div><small>${esc(r.t)}</small>${r.d ? `<span class="tgl">${esc(r.d)}</span>` : ""}</div><b class="${r.p > 0 ? "g" : ""}" ${r.p < 0 ? 'style="color:#C0392B"' : ""}>${r.p > 0 ? "+" : "-"}${nf(Math.abs(r.p))}</b></div>`).join("");
+  }
+
+  function kalk() {
+    const v = +($("kNom").value.replace(/\D/g, "")) || 0;
+    $("kNom").value = v ? nf(v) : "";
+    const p = Math.floor(v / 1000) * ($("kDekat").checked ? 2 : 1);
+    $("kHasil").innerHTML = v ? `Kamu akan dapat <b>${nf(p)}</b> poin${$("kDekat").checked ? " (2x lipat)" : ""}.` : "Isi nominal belanja untuk melihat perkiraan poin.";
+  }
+  $("kNom").oninput = kalk; $("kDekat").onchange = kalk;
+
+  const tutup = () => $("ov").classList.remove("on");
+  document.addEventListener("click", e => {
+    if (e.target.classList.contains("ov")) return tutup();
+    const a = e.target.closest("[data-act],[data-tukar],[data-salin]");
+    if (!a) return;
+    e.preventDefault();
+    const d = a.dataset;
+    if (d.act === "absen") {
+      const st = streak(); if (st.last === hari()) return;
+      const n = st.n % 7 + 1, p = n === 7 ? 20 : 5;
+      S.set("poin_streak", { last: hari(), n }); tambah("Absen harian hari ke-" + n, p); render();
+      toast("+" + p + " poin dari absen harian");
+    }
+    else if (d.tukar) {
+      cur = VOUCHER.find(x => x.id === d.tukar);
+      if (saldo() < cur.biaya) return toast("Poin belum cukup, kurang " + nf(cur.biaya - saldo()) + " poin");
+      $("sheet").innerHTML = `<h2 style="font-size:15px;margin:0 0 10px">Tukar voucher</h2><b>${esc(cur.nama)}</b>
+        <div class="row" style="margin-top:12px"><small>Poin kamu sekarang</small><b>${nf(saldo())}</b></div>
+        <div class="row"><small>Dipakai</small><b style="color:#C0392B">-${nf(cur.biaya)}</b></div>
+        <div class="row" style="padding-top:10px;border-top:1px dashed var(--line);margin-top:10px"><b>Sisa poin</b><b>${nf(saldo() - cur.biaya)}</b></div>
+        <small style="display:block;margin:10px 0">Voucher muncul di bagian Voucher saya dan bisa dipakai saat checkout.</small>
+        <a class="btn" href="#" data-act="yaTukar">Tukar sekarang</a><a class="btn o" href="#" data-act="tutup" style="margin-top:8px">Batal</a>`;
+      $("ov").classList.add("on");
+    }
+    else if (d.act === "tutup") tutup();
+    else if (d.act === "yaTukar") {
+      const kode = "LAPAK-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+      tambah("Tukar " + cur.nama.toLowerCase().replace("diskon", "diskon"), -cur.biaya);
+      S.set("poin_voucher", [{ nama: cur.nama, kode, baru: true }, ...saya()]);
+      tutup(); render(); toast("Voucher berhasil ditukar");
+    }
+    else if (d.salin) { navigator.clipboard.writeText(d.salin).then(() => toast("Kode disalin"), () => toast("Gagal menyalin kode")); }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") tutup(); });
+  render();
+})();
+</script>

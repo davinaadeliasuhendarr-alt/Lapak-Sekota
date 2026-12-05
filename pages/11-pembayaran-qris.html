@@ -1,0 +1,209 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pembayaran QRIS | Lapak Sekota</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+.qris-card {
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  margin-top:14px;
+  text-align:center;
+}
+
+.qris-logo {
+  font-size:22px;
+  font-weight:800;
+  color:var(--g);
+}
+
+.qr-area {
+  display:grid;
+  place-items:center;
+  margin:20px auto;
+  padding:14px;
+  width:fit-content;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fff;
+}
+
+.timer {
+  background:var(--sel);
+  color:var(--g);
+  padding:12px;
+  border-radius:12px;
+  margin:15px 0;
+  font-weight:700;
+}
+
+.info {
+  text-align:left;
+  border-top:1px solid var(--line);
+  padding-top:15px;
+  margin-top:15px;
+}
+
+.info .row {
+  margin-bottom:12px;
+}
+
+.demo {
+  background:#FFF2D8;
+  color:#8A641D;
+  padding:10px;
+  border-radius:10px;
+  font-size:10px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<h1>
+  <a href="09-checkout.html" class="back">‹</a>
+  Pembayaran QRIS
+</h1>
+
+<p class="sub">Selesaikan pembayaran pesanan kamu</p>
+
+<div class="qris-card">
+
+  <div class="qris-logo">Lapak Sekota</div>
+  <small>Pembayaran menggunakan QRIS</small>
+
+  <h2 style="margin-top:20px">Total Pembayaran</h2>
+
+  <div class="big" id="totalBayar">Rp0</div>
+
+  <div class="qr-area">
+    <div id="qrcode"></div>
+  </div>
+
+  <b>Scan QR untuk membayar</b>
+
+  <p class="sub" style="margin-top:8px">
+    Buka aplikasi e-wallet atau mobile banking
+    untuk memindai kode QR.
+  </p>
+
+  <div class="demo">
+    QR SIMULASI — BELUM BISA DIGUNAKAN
+    UNTUK PEMBAYARAN ASLI
+  </div>
+
+  <div class="timer">
+    <small>Batas waktu pembayaran</small>
+    <div id="waktu">23:59:59</div>
+  </div>
+
+  <div class="info">
+
+    <div class="row">
+      <small>Nomor pesanan</small>
+      <b id="kode">-</b>
+    </div>
+
+    <div class="row">
+      <small>Metode pembayaran</small>
+      <b>QRIS</b>
+    </div>
+
+    <div class="row">
+      <small>Status pembayaran</small>
+      <b class="g">Menunggu pembayaran</b>
+    </div>
+
+  </div>
+
+</div>
+
+<button class="btn" id="btnSelesai">
+  Simulasikan Pembayaran Berhasil
+</button>
+
+<a href="09-checkout.html" class="btn o">
+  Kembali ke checkout
+</a>
+
+</main>
+
+<script src="../js/app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+const pesanan = S.get("pesanan_pilihan", null);
+
+const rp = n => "Rp" + Number(n).toLocaleString("id-ID");
+
+if (!pesanan || pesanan.bayar !== "QRIS") {
+
+  alert("Data pembayaran tidak ditemukan.");
+  location.href = "08-keranjang.html";
+
+} else {
+
+  $("totalBayar").textContent = rp(pesanan.total);
+  $("kode").textContent = pesanan.kode;
+
+  const dataQR = [
+    "LAPAK SEKOTA",
+    "SIMULASI QRIS",
+    pesanan.kode,
+    pesanan.total
+  ].join("|");
+
+  new QRCode($("qrcode"), {
+    text: dataQR,
+    width:210,
+    height:210,
+    colorDark:"#27332F",
+    colorLight:"#FFFFFF",
+    correctLevel:QRCode.CorrectLevel.H
+  });
+}
+
+// Timer simulasi
+let sisa = 24 * 60 * 60;
+
+const timer = setInterval(() => {
+
+  if (sisa <= 0) {
+    clearInterval(timer);
+    return;
+  }
+
+  sisa--;
+
+  const jam = String(Math.floor(sisa / 3600)).padStart(2,"0");
+  const menit = String(Math.floor((sisa % 3600) / 60)).padStart(2,"0");
+  const detik = String(sisa % 60).padStart(2,"0");
+
+  $("waktu").textContent = jam + ":" + menit + ":" + detik;
+
+}, 1000);
+
+// Simulasi pembayaran berhasil
+$("btnSelesai").onclick = () => {
+
+  const data = S.get("pesanan_pilihan", null);
+
+  if (!data) return;
+
+  data.status = "Pembayaran berhasil (simulasi)";
+
+  S.set("pesanan_pilihan", data);
+
+  location.href = "10-pesanan-dibuat.html";
+};
+</script>
+
+</body>
+</html>

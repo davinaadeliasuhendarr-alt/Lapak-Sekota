@@ -1,0 +1,97 @@
+/* ===== CHECKOUT: soft pink + sage green ===== */
+:root{--pk:#F8E6EA;--pk-d:#D9567E;--sg:#DCE8E1;--sg-s:#EEF4F0}
+[data-tema="gelap"]{--pk:#3A2A30;--pk-d:#EE8FAB;--sg:#2A3D36;--sg-s:#243630}
+
+.ck{padding-bottom:200px}
+.ck-err{background:#FBEAE7;color:#B04A3F;border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:12px;font-weight:600;word-break:break-word}
+.ck-card{padding:16px 18px;border-radius:22px}
+.ck-card h2{font-size:14px;margin-bottom:0}
+.ck-title{font-size:15px!important;margin-bottom:12px!important}
+.ck-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ck-h h2{margin:0}
+.ck-ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--sg-s);color:var(--g)}
+.ck-ic.pk{background:var(--pk);color:var(--pk-d)}
+.ck-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ck-btns{display:flex;gap:8px}
+.ck-btns .btn{margin-top:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* alamat ringkas */
+.ck-addr{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.ck-addr b{display:block;font-size:13.5px}
+.ck-addr small{display:block;margin-top:3px;line-height:1.45}
+.ck-chev{font-size:22px;color:var(--mute);line-height:1;align-self:center}
+
+/* produk per toko */
+.ck-toko-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ck-toko-h .ck-ic{width:30px;height:30px;border-radius:10px}
+.ck-toko-h b{display:block;font-size:14px}
+.ck-item{display:flex;align-items:center;gap:12px;padding:10px 0}
+.ck-item+.ck-item{border-top:1px dashed var(--line)}
+.ck-item .foto{width:58px;height:58px;border-radius:14px}
+.ck-harga{font-weight:700;color:var(--g);margin-top:3px;font-size:13.5px}
+.ck-qty{display:flex;align-items:center;gap:2px;background:var(--bg);border-radius:12px;padding:3px}
+.ck-qty button{width:28px;height:28px;border:0;border-radius:9px;background:transparent;color:var(--g);font:700 17px var(--f);cursor:pointer;line-height:1}
+.ck-qty button:active{background:var(--sg)}
+.ck-qty span{min-width:22px;text-align:center;font-weight:700}
+.ck-note-in{margin:6px 0 0!important;padding:10px 12px!important;border-radius:12px!important;font-size:12px!important}
+.ck-subtoko{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+
+/* baris pilihan (pengiriman & pembayaran) */
+.ck-opt{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid transparent;border-radius:16px;cursor:pointer;margin-bottom:4px;transition:background .15s,border-color .15s}
+.ck-opt.on{background:var(--sg-s);border-color:var(--g)}
+.ck-opt.off{opacity:.45;cursor:not-allowed}
+.ck-opt b{font-size:13.5px;font-weight:600}
+.ck-opt small{display:block;margin-top:2px}
+.ck-opt .ck-ic{width:34px;height:34px;border-radius:10px}
+.ck-price{font-weight:700;font-size:13px;white-space:nowrap}
+.ck-price.free{color:var(--g)}
+.ck-radio{width:22px;height:22px;border-radius:50%;border:2px solid #B8C7C1;flex:none;position:relative}
+.ck-opt.on .ck-radio{border-color:var(--g)}
+.ck-opt.on .ck-radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--g)}
+.ck-logo{font:800 10px var(--f);letter-spacing:.6px;padding:8px 7px;border-radius:9px;background:var(--pk);color:var(--pk-d);flex:none;min-width:34px;text-align:center}
+
+.ck-detail{margin:0 0 8px;padding:12px 14px;border-radius:14px;background:var(--pk);font-size:12px;line-height:1.5}
+.ck-detail>small{display:block;margin:8px 0 6px}
+.ck-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ck-chips .chip{cursor:pointer;margin:0}
+.ck-warn{color:#B04A3F;font-weight:600;margin-top:8px}
+.ck-kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 0}
+.ck-hint{display:block;margin-top:6px}
+
+/* poin */
+.ck-poin{background:linear-gradient(135deg,var(--pk),var(--sg-s))}
+.ck-sw{position:relative;display:inline-block;cursor:pointer}
+.ck-sw input{position:absolute;opacity:0;width:0;height:0;margin:0;padding:0}
+.ck-sw i{display:block;width:46px;height:26px;border-radius:99px;background:#C9D3CE;position:relative;transition:.2s}
+.ck-sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.ck-sw input:checked+i{background:var(--g)}
+.ck-sw input:checked+i::after{transform:translateX(20px)}
+.ck-sw input:disabled+i{opacity:.4}
+
+.ck-total{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ck-total b:last-child{font-size:17px;color:var(--g)}
+
+/* bar bawah */
+.ck-bar{padding:12px 20px 18px}
+.ck-bar-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.ck-bar-row b{font-size:16px}
+.ck-bar-tot{font:700 21px var(--f);color:var(--pk-d)}
+.ck-hemat{text-align:right;color:var(--pk-d);font-weight:600;font-size:13px;margin-bottom:8px}
+.ck-bar .btn{margin-top:8px}
+
+/* panel instruksi pembayaran */
+.ck-ov{position:fixed;inset:0;background:rgba(20,30,27,.5);display:none;align-items:flex-end;justify-content:center;z-index:80}
+.ck-ov.on{display:flex}
+.ck-sheet{background:var(--bg);color:var(--ink);width:100%;max-width:390px;border-radius:24px 24px 0 0;padding:20px 20px 24px;max-height:92vh;overflow:auto}
+.ck-sh-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ck-sh-h h2{font-size:16px;margin:0}
+.ck-pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:10.5px;font-weight:600;background:#F3EBDD;color:#8A6D2F}
+.ck-qr{display:block;margin:14px auto;width:210px;height:210px;background:#fff;padding:10px;border-radius:18px;border:1px solid var(--line)}
+.ck-center{text-align:center;margin-bottom:12px}
+.ck-amt{font:700 26px var(--serif);color:var(--g);margin:2px 0}
+.ck-va{font:700 21px var(--f);letter-spacing:1px;color:var(--g);word-break:break-all}
+.ck-box{background:var(--pk);border-radius:16px;padding:12px 14px;margin:12px 0}
+.ck-box .ck-kv small{flex:none}
+.ck-box .ck-kv b{text-align:right}
+.ck-note{font-size:11px;color:var(--mute);line-height:1.5;margin:8px 0}

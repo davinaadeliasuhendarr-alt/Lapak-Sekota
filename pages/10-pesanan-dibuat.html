@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pesanan | Lapak Sekota</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.eta{background:linear-gradient(135deg,#3F6B5E,#6A917F);color:#fff;border-radius:20px;padding:18px;margin:12px 0}
+.eta small{color:rgba(255,255,255,.8)}
+.eta .v{font:700 20px/1.25 var(--serif);margin:4px 0 10px}
+.eta .meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:rgba(255,255,255,.85)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:10.5px;font-weight:600;background:var(--sel);color:var(--g)}
+.pill.sim{background:#F3EBDD;color:#8A6D2F}
+.pill.bad{background:#FBEAE7;color:#B04A3F}
+.lok{background:var(--bg);border-radius:14px;padding:10px 12px;margin:10px 0 16px;font-size:12px}
+.tl{list-style:none;padding:0;margin:0}
+.tl li{position:relative;display:flex;gap:12px;padding-bottom:18px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:15px;top:32px;bottom:-2px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li.done::before{background:var(--g)}
+.dot{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);color:var(--mute);z-index:1}
+.dot svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.done .dot{background:var(--g);border-color:var(--g);color:#fff}
+.now .dot{border-color:var(--g);color:var(--g);box-shadow:0 0 0 4px rgba(63,107,94,.15)}
+.tl b{font-size:12.5px}.tl small{display:block}
+.tl li:not(.done):not(.now) b{color:var(--mute);font-weight:600}
+.toko{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.xs{font-size:11px}
+.btn.o.danger{color:#B04A3F}
+.ov{position:fixed;inset:0;background:rgba(20,30,27,.5);display:none;align-items:flex-end;justify-content:center;z-index:80}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:390px;border-radius:24px 24px 0 0;padding:20px;max-height:88vh;overflow:auto}
+.sheet h2{font-size:15px;margin:0}
+.msgs{height:240px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 0}
+.bub{max-width:80%;padding:9px 12px;border-radius:16px;font-size:12.5px;line-height:1.4}
+.bub.me{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:4px}
+.bub.them{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub small{display:block;margin-top:2px;font-size:10px;color:inherit;opacity:.7}
+.pilih{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:#fff;font-size:12.5px;cursor:pointer}
+.pilih input{width:auto;margin:0;padding:0;accent-color:var(--g)}
+select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font:13px var(--f);background:#fff;margin:8px 0}
+textarea{min-height:90px;resize:vertical}
+.kirimrow{display:flex;gap:8px}.kirimrow input{margin:0}.kirimrow .btn{width:auto;margin:0;padding:0 18px;display:grid;place-items:center}
+</style>
+<main class="app">
+<h1><a class="back" href="../index.html">‹</a><span id="judul">Pesanan</span></h1>
+<div id="isi"></div>
+</main>
+
+<!-- Chat penjual -->
+<div class="ov" id="mChat"><div class="sheet">
+  <div class="toko"><h2 id="chatToko"></h2><a class="g b xs" href="#" data-act="tutup">Tutup</a></div>
+  <small>Pesan tersimpan di browser ini. Balasan penjual masih otomatis (simulasi) sampai ada server chat.</small>
+  <div class="msgs" id="msgs"></div>
+  <div class="kirimrow"><input id="chatIn" placeholder="Tulis pesan..."><a class="btn" href="#" data-act="kirimChat">Kirim</a></div>
+</div></div>
+
+<!-- Bantuan -->
+<div class="ov" id="mBantu"><div class="sheet">
+  <div class="toko"><h2>Bantuan Lapak Sekota</h2><a class="g b xs" href="#" data-act="tutup">Tutup</a></div>
+  <div id="bantuForm">
+    <small>Pilih kendala yang kamu alami.</small>
+    <select id="kendala"><option value="">Pilih kendala</option><option>Pesanan terlambat</option><option>Produk belum diterima</option><option>Pembayaran bermasalah</option><option>Kendala lainnya</option></select>
+    <textarea id="keluhan" placeholder="Tuliskan keluhanmu di sini..."></textarea>
+    <a class="btn" href="#" data-act="kirimBantu">Kirim laporan</a>
+    <small style="display:block;margin-top:10px">Laporan disimpan di browser ini. Belum terhubung ke tim customer service sungguhan.</small>
+  </div>
+  <div id="bantuOk" style="display:none;text-align:center;padding:10px 0">
+    <span class="pill">Laporan terkirim</span>
+    <h2 style="margin:12px 0 4px" id="tiket"></h2>
+    <small>Simpan nomor laporan ini sebagai bukti.</small>
+    <a class="btn o" href="#" data-act="tutup">Selesai</a>
+  </div>
+</div></div>
+
+<!-- Batalkan pesanan -->
+<div class="ov" id="mBatal"><div class="sheet">
+  <div class="toko"><h2>Batalkan pesanan?</h2><a class="g b xs" href="#" data-act="tutup">Tutup</a></div>
+  <small>Pilih alasan pembatalan.</small>
+  <div style="margin-top:10px">
+    <label class="pilih"><input type="radio" name="alasan" value="Salah memilih produk"> Salah memilih produk</label>
+    <label class="pilih"><input type="radio" name="alasan" value="Ingin mengganti alamat atau pengiriman"> Ingin mengganti alamat atau pengiriman</label>
+    <label class="pilih"><input type="radio" name="alasan" value="Ingin mengganti metode pembayaran"> Ingin mengganti metode pembayaran</label>
+    <label class="pilih"><input type="radio" name="alasan" value="Menemukan harga lebih murah"> Menemukan harga lebih murah</label>
+    <label class="pilih"><input type="radio" name="alasan" value="Alasan lain"> Alasan lain</label>
+  </div>
+  <div class="note" id="infoRefund" style="margin-top:6px"></div>
+  <a class="btn" style="background:#B04A3F" href="#" data-act="yaBatal">Ya, batalkan pesanan</a>
+  <a class="btn o" href="#" data-act="tutup">Kembali</a>
+</div></div>
+
+<script src="../js/app.js"></script>
+<script>
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const jam = d => pad(d.getHours()) + "." + pad(d.getMinutes());
+const tgl = (d, o) => d.toLocaleDateString("id-ID", o || { day: "numeric", month: "long", year: "numeric" });
+const tglJam = d => tgl(d, { day: "numeric", month: "short" }) + ", " + jam(d);
+const sama = (a, b) => a.toDateString() === b.toDateString();
+const bulat5 = ms => new Date(Math.round(ms / 300000) * 300000);
+const hariLabel = d => { const n = new Date(); if (sama(d, n)) return "Hari ini"; return sama(d, new Date(n.getTime() + 864e5)) ? "Besok" : tgl(d, { day: "numeric", month: "long" }); };
+
+// Pesanan hanya ada kalau dibuat lewat Checkout (disimpan di "pesanan_pilihan", per akun).
+// Akun yang belum pernah checkout melihat halaman kosong, bukan pesanan contoh.
+const SAVED = S.get("pesanan_pilihan", null);
+
+if (!SAVED) {
+  $("judul").textContent = "Pesanan";
+  $("isi").innerHTML = `<div class="card" style="margin-top:12px;text-align:center;padding:26px 18px"><b>Belum ada pesanan baru</b><p class="m">Pesananmu muncul di sini setelah kamu checkout.</p>
+    <a class="btn" href="../index.html">Belanja dulu</a><a class="btn o" href="12-pesanan.html">Lihat semua pesanan</a></div>`;
+} else (function () {
+
+/* ---------- Data pesanan ---------- */
+// Cadangan kalau pesanan lama tidak membawa data toko. Pesanan dari Checkout memakai P.toko.
+let TOKO = [
+  { id: "busari", nama: "Bu Sari", jarak: "400 m", items: [{ nama: "Kopi gayo 250 g", variasi: "Harga patungan", qty: 1, harga: 52200, foto: "kopi-gayo.jpg", c: "" }] },
+  { id: "dapurmina", nama: "Dapur Mina", jarak: "1,2 km", items: [{ nama: "Keripik tempe pedas", variasi: "Level pedas", qty: 1, harga: 22000, foto: "keripik-tempe.jpg", c: "c2" }] }
+];
+const SUB = TOKO.reduce((s, t) => s + t.items.reduce((a, i) => a + i.harga * i.qty, 0), 0);
+
+// Pilihan dari halaman Checkout (kurir, pembayaran, alamat, poin). Disimpan di "pesanan_pilihan".
+let P = SAVED;
+if (!P.id) { // data lama tanpa nomor: beri nomor, waktu, dan status awal
+  P.id = "LS-" + new Date().getFullYear() + "-" + Math.floor(10000 + Math.random() * 90000);
+  P.waktu = P.waktu || Date.now(); P.maju = 0;
+  S.set("pesanan_pilihan", P);
+}
+
+const A = P.alamat || {
+  nama: (user() || {}).nama || "",
+  telp: "08xx xxxx xxxx",
+  alamat: "Jl. Contoh No. 12, kelurahan, kecamatan, kota"
+};
+if (P.toko) TOKO = P.toko; // data toko dan produk dari Checkout
+
+// Simpan transaksi ke riwayat pesanan
+function simpanRiwayat() {
+  const riwayat = S.get("riwayat_pesanan", []);
+
+  const dataPesanan = {
+    id: P.id,
+    waktu: P.waktu,
+    kirim: P.kirim,
+    bayar: P.bayar,
+    ongkir: P.ongkir || 0,
+    poinDipakai: P.poinDipakai || 0,
+    potongan: P.potongan || 0,
+    total: P.total,
+    alamat: A,
+    batal: P.batal || null,
+    maju: P.maju || 0,
+    toko: TOKO.map(tk => ({
+      id: tk.id,
+      nama: tk.nama,
+      items: tk.items.map(i => ({
+        nama: i.nama,
+        variasi: i.variasi,
+        qty: i.qty,
+        harga: i.harga,
+        foto: i.foto
+      }))
+    }))
+  };
+
+  const index = riwayat.findIndex(p => p.id === P.id);
+
+  if (index >= 0) {
+    riwayat[index] = dataPesanan;
+  } else {
+    riwayat.unshift(dataPesanan);
+  }
+
+  S.set("riwayat_pesanan", riwayat);
+}
+
+// Simpan setiap ada perubahan pesanan (pesanan + riwayat)
+const simpan = () => { S.set("pesanan_pilihan", P); simpanRiwayat(); };
+
+// Simpan pertama kali pesanan dibuat
+simpanRiwayat();
+
+
+/* ---------- Jenis kurir, estimasi, tahapan ---------- */
+const JENIS = P.kirim === "Kurir ekspres" ? "ekspres" : P.kirim === "Ambil di toko" ? "ambil" : "lokal";
+const HARI = JENIS === "lokal" ? 3 + (new Date(P.waktu).getHours() >= 17 ? 1 : 0) : 0; // lokal minimal 3 hari; pesan setelah 17.00 +1 hari
+const TH = JENIS === "ekspres" ? [0, 5, 20, 30, 80, 110, 150]
+  : JENIS === "lokal" ? [0, 120, 720, 1440, 2880, 3600, 4320].map(m => m * HARI / 3)
+  : [0, 15, 45, 180]; // menit sejak pesanan dibuat
+
+const IK = {
+  cek: '<path d="M20 6 9 17l-5-5"/>',
+  box: '<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+  truk: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+  pin: '<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+  nav: '<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
+  rumah: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'
+};
+// [judul, ikon, lokasi terakhir]
+const TAHAP = JENIS === "ambil" ? [
+  ["Pesanan berhasil dibuat", "cek", "Sistem Lapak Sekota"],
+  ["Penjual sedang menyiapkan pesanan", "box", "Toko penjual"],
+  ["Pesanan siap diambil di toko", "pin", "Toko penjual"],
+  ["Pesanan telah diambil", "rumah", "Toko penjual"]
+] : [
+  ["Pesanan berhasil dibuat", "cek", "Sistem Lapak Sekota"],
+  ["Penjual sedang menyiapkan pesanan", "box", "Toko penjual"],
+  ["Pesanan diserahkan kepada kurir", "user", "Toko penjual"],
+  ["Pesanan dalam perjalanan", "truk", "Dalam perjalanan dari area toko"],
+  ["Pesanan sampai di daerah pembeli", "pin", "Wilayah tujuan"],
+  ["Pesanan menuju alamat tujuan", "nav", "Sekitar alamat tujuan"],
+  ["Pesanan telah diterima", "rumah", "Alamat tujuan"]
+];
+const akhir = TAHAP.length - 1;
+const tahapWaktu = () => { const m = (Date.now() - P.waktu) / 60000; let s = 0; TH.forEach((t, i) => { if (m >= t) s = i; }); return s; };
+const tahap = () => Math.min(akhir, tahapWaktu() + (P.maju || 0));
+const waktuTahap = i => i <= tahapWaktu() ? new Date(P.waktu + TH[i] * 60000) : new Date(P.majuAt || Date.now());
+const kurirTxt = t => JENIS === "ambil" ? "Ambil sendiri di toko" : t >= 2 ? (JENIS === "ekspres" ? "Kurir Ekspres Lapak Sekota" : "Kurir Lokal Lapak Sekota") : "Kurir belum ditugaskan";
+
+function eta() {
+  if (JENIS === "lokal") return { label: "Estimasi tiba", v: tgl(new Date(P.waktu + HARI * 864e5), { weekday: "long", day: "numeric", month: "long", year: "numeric" }), s: "Kurir lokal · minimal " + HARI + " hari" };
+  if (JENIS === "ekspres") { const a = bulat5(P.waktu + 2 * 36e5), b = bulat5(P.waktu + 3 * 36e5); return { label: "Estimasi tiba", v: hariLabel(a) + " pukul " + jam(a) + "–" + jam(b), s: "Kurir ekspres · sekitar 2–3 jam" }; }
+  const d = bulat5(P.waktu + 45 * 6e4); return { label: "Siap diambil sekitar", v: hariLabel(d) + " pukul " + jam(d), s: "Ambil di toko" };
+}
+function infoRefund() {
+  const b = P.bayar, t = [];
+  if (b === "QRIS" || b === "Transfer bank") t.push("Dana " + rp(P.total) + " akan dikembalikan ke metode pembayaranmu (" + b + ") dalam 1–3 hari kerja.");
+  else if (b === "PayLater") t.push("Tagihan PayLater untuk pesanan ini dibatalkan.");
+  else t.push("Kamu belum membayar (COD), jadi tidak ada pengembalian dana.");
+  if (P.poinDipakai) t.push(P.poinDipakai + " poin yang kamu pakai dikembalikan.");
+  return t.join(" ");
+}
+
+/* ---------- Tampilan halaman ---------- */
+function render() {
+  const batal = P.batal, t = tahap(), selesai = !batal && t === akhir, e = eta(), wt = waktuTahap(t);
+  $("judul").textContent = batal ? "Pesanan dibatalkan" : selesai ? "Pesanan diterima" : "Pesanan dibuat";
+  let h = "";
+
+  if (batal) {
+    h += `<div class="card" style="margin-top:12px"><span class="pill bad">Dibatalkan</span><h2 style="margin:10px 0 4px">Pesanan ${esc(P.id)} dibatalkan</h2>
+      <small>Alasan: ${esc(P.batal.alasan)} · ${tglJam(new Date(P.batal.waktu))}</small>
+      <div class="note" style="margin:10px 0 0">${esc(infoRefund())}<br><small style="color:inherit;opacity:.8">Proses pengembalian dana ini simulasi, belum terhubung ke pembayaran sungguhan.</small></div></div>`;
+  } else {
+    h += `<div class="eta"><small>${selesai ? "Pesanan telah diterima" : e.label}</small>
+      <div class="v">${selesai ? tglJam(wt) : e.v}</div>
+      <div class="meta"><span>${selesai ? "Terima kasih sudah belanja dari tetangga" : e.s}</span><span>${esc(P.id)}</span></div></div>`;
+    h += `<div class="card"><div class="toko"><h2 style="margin:0">Lacak pesanan</h2><span class="pill sim">Simulasi</span></div>
+      <div class="lok"><b>Lokasi terakhir:</b> ${TAHAP[t][2]}<br><small>Diperbarui ${tglJam(wt)} · ${kurirTxt(t)}</small></div>
+      <ul class="tl">${TAHAP.map((x, i) => `<li class="${i < t ? "done" : i === t ? "now" : ""}"><span class="dot"><svg viewBox="0 0 24 24">${IK[x[1]]}</svg></span><div><b>${x[0]}</b>${i <= t ? `<small>${tglJam(waktuTahap(i))}</small>` : ""}</div></li>`).join("")}</ul>
+      <small style="display:block;margin-top:14px">Tracking ini simulasi berdasarkan waktu pesanan, belum memakai GPS atau data kurir sungguhan.</small>
+      ${selesai ? "" : `<a class="btn s o" href="#" data-act="maju">Demo: majukan status</a>`}</div>`;
+  }
+
+  h += `<div class="card"><h2>Alamat dan pengiriman</h2><b>${esc(A.nama)} · ${esc(A.telp)}</b><br><small>${esc(A.alamat)}</small>
+    <div class="row" style="margin-top:12px"><small>Pengiriman</small><b>${esc(P.kirim)}</b></div>
+        <div class="row"><small>Pembayaran</small><b>${esc(P.bayar)}${P.bank ? " · " + esc(P.bank) : ""}</b></div>
+    <div class="row"><small>Status pembayaran</small><b>${esc(P.statusBayar || "Belum dibayar")}</b></div>
+    ${P.va ? `<div class="row"><small>Nomor VA (simulasi)</small><b>${esc(P.va)}</b></div>` : ""}
+    ${P.tenor ? `<div class="row"><small>Cicilan PayLater</small><b>${P.tenor}x ${rp(P.cicilan)}</b></div><div class="row"><small>Jatuh tempo pertama</small><b>${tgl(new Date(P.jatuhTempo))}</b></div>` : ""}
+    ${P.hematPatungan ? `<div class="row"><small>Hemat patungan</small><b>${rp(P.hematPatungan)}</b></div>` : ""}
+    ${JENIS === "ambil" ? `<div class="row"><small>Pengambilan</small><b>Ambil di toko</b></div>` : ""}</div>`;
+
+  TOKO.forEach(tk => {
+    h += `<div class="card"><div class="toko"><b>${esc(tk.nama)}</b><small>${esc(tk.jarak)} dari alamatmu</small></div>
+      ${tk.items.map(i => `<div class="row"><span class="foto ${esc(i.c || "")}"><img src="../assets/img/${esc(i.foto)}" alt="" onerror="this.remove()"></span><div class="grow"><b>${esc(i.nama)}</b><br><small>${esc(i.variasi)} · ${i.qty} x ${rp(i.harga)}</small></div><b>${rp(i.harga * i.qty)}</b></div>`).join("")}
+      <a class="btn o" href="#" data-act="chat" data-id="${esc(tk.id)}">Hubungi penjual</a></div>`;
+  });
+
+  h += `<div class="card"><h2>Rincian pembayaran</h2>
+    <div class="row"><small>Subtotal</small><b>${rp(P.subtotal ?? SUB)}</b></div>
+    <div class="row"><small>Ongkir</small><b>${rp(P.ongkir || 0)}</b></div>
+    ${P.potongan ? `<div class="row"><small>Potongan poin (${P.poinDipakai})</small><b>-${rp(P.potongan)}</b></div>` : ""}
+    <div class="row"><b>Total</b><b style="font-size:15px">${rp(P.total)}</b></div></div>`;
+
+  h += `<a class="btn o" href="#" data-act="bantuan">Bantuan Lapak Sekota</a>`;
+  if (!batal && !selesai) h += `<a class="btn o danger" href="#" data-act="batal">Batalkan pesanan</a>`;
+  h += `<a class="btn" href="../index.html">Belanja lagi</a>`;
+  $("isi").innerHTML = h;
+}
+
+/* ---------- Tombol-tombol ---------- */
+const buka = id => $(id).classList.add("on");
+const tutup = () => document.querySelectorAll(".ov").forEach(o => o.classList.remove("on"));
+let tokoAktif = null;
+const kunciChat = tk => "chat_" + P.id + "_" + tk.id;
+
+function renderChat() {
+  let m = S.get(kunciChat(tokoAktif), null);
+  if (!m) { m = [{ dari: "toko", t: "Halo! Pesanan " + P.id + " sudah kami terima dan sedang disiapkan.", w: Date.now(), oto: true }]; S.set(kunciChat(tokoAktif), m); }
+  $("msgs").innerHTML = m.map(x => `<div class="bub ${x.dari === "me" ? "me" : "them"}">${esc(x.t)}<small>${x.oto ? "Balasan otomatis · " : ""}${jam(new Date(x.w))}</small></div>`).join("");
+  $("msgs").scrollTop = 1e9;
+}
+function kirimChat() {
+  const teks = $("chatIn").value.trim();
+  if (!teks || !tokoAktif) return;
+  const tk = tokoAktif, k = kunciChat(tk);
+  S.set(k, [...S.get(k, []), { dari: "me", t: teks, w: Date.now() }]);
+  $("chatIn").value = ""; renderChat();
+  setTimeout(() => { // balasan otomatis (simulasi)
+    S.set(k, [...S.get(k, []), { dari: "toko", t: "Terima kasih, pesanmu sudah kami catat. Penjual akan membalas secepatnya.", w: Date.now(), oto: true }]);
+    if (tokoAktif === tk) renderChat();
+  }, 1200);
+}
+$("chatIn").addEventListener("keydown", e => { if (e.key === "Enter") kirimChat(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") tutup(); });
+
+document.addEventListener("click", e => {
+  if (e.target.classList.contains("ov")) return tutup();
+  const a = e.target.closest("[data-act]");
+  if (!a) return;
+  e.preventDefault();
+  const act = a.dataset.act;
+
+  if (act === "tutup") tutup();
+  else if (act === "maju") { if (tahap() < akhir) { P.maju = (P.maju || 0) + 1; P.majuAt = Date.now(); simpan(); render(); } }
+  else if (act === "chat") { tokoAktif = TOKO.find(x => x.id === a.dataset.id); $("chatToko").textContent = tokoAktif.nama; renderChat(); buka("mChat"); }
+  else if (act === "kirimChat") kirimChat();
+  else if (act === "bantuan") { $("bantuForm").style.display = "block"; $("bantuOk").style.display = "none"; $("kendala").value = ""; $("keluhan").value = ""; buka("mBantu"); }
+  else if (act === "kirimBantu") {
+    const kendala = $("kendala").value, isi = $("keluhan").value.trim();
+    if (!kendala) return toast("Pilih kendala dulu");
+    if (!isi) return toast("Tuliskan keluhanmu dulu");
+    const no = "BT-" + Math.floor(100000 + Math.random() * 900000);
+    S.set("bantuan", [...S.get("bantuan", []), { no, pesanan: P.id, kendala, isi, waktu: Date.now() }]);
+    $("tiket").textContent = no; $("bantuForm").style.display = "none"; $("bantuOk").style.display = "block";
+  }
+  else if (act === "batal") {
+    if (P.batal) return;
+    if (tahap() > 1) return toast("Pesanan sudah diserahkan ke kurir, jadi tidak bisa dibatalkan");
+    $("infoRefund").textContent = infoRefund() + " (simulasi)";
+    document.querySelectorAll("[name=alasan]").forEach(r => r.checked = false);
+    buka("mBatal");
+  }
+  else if (act === "yaBatal") {
+    const r = document.querySelector("[name=alasan]:checked");
+    if (!r) return toast("Pilih alasan pembatalan dulu");
+    if (P.batal || tahap() > 1) { tutup(); return toast("Pesanan ini tidak bisa dibatalkan"); }
+    P.batal = { alasan: r.value, waktu: Date.now() };
+    // kembalikan poin yang dipakai, cabut poin yang didapat dari pesanan ini
+    S.set("poin", Math.max(0, S.get("poin", 120) - Math.floor(P.total / 1000) + (P.poinDipakai || 0)));
+    if (P.bayar === "PayLater") S.set("paylater_terpakai", Math.max(0, S.get("paylater_terpakai", 0) - P.total));
+    simpan(); tutup(); render(); toast("Pesanan dibatalkan");
+  }
+});
+
+render();
+setInterval(render, 30000);
+})();
+</script>

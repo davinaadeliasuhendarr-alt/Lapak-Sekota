@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sekitar Saya | Lapak Sekota</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--pink:#F8E8EB;--pink2:#F0D5DA;--pinkd:#B8667A}
+.hero2{position:relative;overflow:hidden;background:linear-gradient(135deg,#3F6B5E,#6A917F);color:#fff;border-radius:22px;padding:18px;margin:6px 0 14px}
+.hero2::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero2 small{color:rgba(255,255,255,.8);font-size:10px}
+.loc{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600}
+.pulse{width:9px;height:9px;border-radius:50%;background:#F7C6D0;animation:pl 1.8s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(247,198,208,.8)}70%,100%{box-shadow:0 0 0 10px rgba(247,198,208,0)}}
+.big2{font:700 30px var(--serif);margin:8px 0 14px}.big2 span{font:500 13px var(--f);color:rgba(255,255,255,.85);margin-left:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.stats div{background:rgba(255,255,255,.15);border-radius:14px;padding:9px 10px}
+.stats b{display:block;font-size:14px}
+.near{background:linear-gradient(135deg,#FCF1F3,#F8E8EB);border:1px solid var(--pink2);border-radius:20px;padding:14px 16px;margin:14px 0}
+.near .lbl{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--pinkd)}
+.near h2{font:700 18px var(--serif);margin:4px 0 2px}
+.cari2{position:relative;margin-top:4px}
+.cari2 svg{position:absolute;left:14px;top:13px;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.cari2 input{padding-left:42px}
+.fl-row{display:flex;gap:6px;overflow-x:auto;margin:2px 0 10px;padding-bottom:2px;scrollbar-width:none}.fl-row::-webkit-scrollbar{display:none}
+.fl{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap}
+.fl.on{background:var(--g);border-color:var(--g);color:#fff}
+.fl.fv.on{background:var(--pinkd);border-color:var(--pinkd)}
+.urut{display:flex;gap:6px;align-items:center;margin:2px 0 12px;font-size:11px;color:var(--mute)}
+.tk{background:#fff;border:1px solid #EFEBE4;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 18px rgba(39,51,47,.05);animation:naik .45s both;transition:transform .2s}
+.tk:hover{transform:translateY(-2px)}
+@keyframes naik{from{opacity:0;transform:translateY(10px)}}
+.tk-top{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 18px var(--serif);color:var(--ink);flex:none}
+.tk-top b{font-size:14px}
+.pill2{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;vertical-align:1px}
+.pill2.ok{background:#E3F1ED;color:var(--g)}.pill2.tt{background:#FBEAE7;color:#B04A3F}
+.rat{display:inline-flex;align-items:center;gap:3px}.rat svg{width:11px;height:11px;fill:#E9B44C;stroke:none}
+.fav{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.fav svg{width:17px;height:17px;fill:none;stroke:var(--pinkd);stroke-width:2;stroke-linejoin:round}
+.fav.on{background:var(--pink);border-color:var(--pink2)}.fav.on svg{fill:var(--pinkd)}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 10px;font-size:11.5px}
+.meta span{display:inline-flex;align-items:center;gap:5px}
+.meta svg{width:13px;height:13px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ths{display:flex;gap:6px;align-items:center}
+.th{width:42px;height:42px;border-radius:12px;overflow:hidden;background:#EFE6D5;display:block;flex:none}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.ths .btn{margin:0 0 0 auto}
+.kosong{text-align:center;padding:24px 16px}
+</style>
+<main class="app">
+<h1>Sekitar Saya</h1><p class="sub">UMKM terdekat dari lokasimu</p>
+
+<div class="hero2">
+  <div class="loc"><span class="pulse"></span><span id="lokTxt">Mencari lokasimu...</span></div>
+  <div class="big2"><b id="nToko">0</b><span>UMKM di sekitarmu</span></div>
+  <div class="stats">
+    <div><b id="sDekat">-</b><small>Terdekat</small></div>
+    <div><b id="sRata">-</b><small>Rata-rata jarak</small></div>
+    <div><b id="sBuka">0</b><small>Buka sekarang</small></div>
+  </div>
+</div>
+
+<span class="chip">500 m</span><span class="chip">1 km</span><span class="chip on">2 km</span><span class="chip">5 km</span>
+<div id="peta" style="height:260px;border-radius:18px;overflow:hidden;margin-bottom:12px;background:#E4E1D6;isolation:isolate"></div>
+
+<div id="terdekat"></div>
+
+<div class="cari2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="cariToko" placeholder="Cari toko atau produk..."></div>
+<div class="fl-row" id="katRow"></div>
+<div class="urut"><span>Urutkan:</span><span id="urutRow" style="display:flex;gap:6px"></span></div>
+
+<div id="daftar"></div>
+<small style="display:block;text-align:center;margin-top:4px">Data toko, rating, dan jam buka masih contoh.</small>
+</main>
+<nav class="tabbar" id="tabbar" data-on="sekitar"></nav>
+<script src="../js/app.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const peta = L.map("peta", { zoomControl: false }).setView([-6.2, 106.82], 14);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(peta);
+
+let lingkaran, radius = 2000;
+
+function tampilkanPosisi(lat, lng) {
+  L.circleMarker([lat, lng], { radius: 9, color: "#fff", weight: 3, fillColor: "#3F6B5E", fillOpacity: 1 })
+    .addTo(peta).bindTooltip("Kamu", { permanent: true, direction: "top" });
+  lingkaran = L.circle([lat, lng], { radius, color: "#3F6B5E", fillColor: "#3F6B5E", fillOpacity: 0.08, weight: 1 }).addTo(peta);
+  peta.fitBounds(lingkaran.getBounds());
+}
+
+navigator.geolocation.getCurrentPosition(
+  p => tampilkanPosisi(p.coords.latitude, p.coords.longitude),
+  () => alert("Izinkan akses lokasi di browser supaya peta menampilkan posisimu.")
+);
+
+// Chip 500 m / 1 km / 2 km / 5 km mengubah lingkaran jangkauan
+const jarak = { "500 m": 500, "1 km": 1000, "2 km": 2000, "5 km": 5000 };
+document.querySelectorAll(".chip").forEach(c => {
+  const m = jarak[c.textContent.trim()];
+  if (!m) return;
+  c.style.cursor = "pointer";
+  c.onclick = () => {
+    document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+    c.classList.add("on");
+    if (lingkaran) { lingkaran.setRadius(m); peta.fitBounds(lingkaran.getBounds()); }
+  };
+});
+</script>
+
+<!-- Daftar toko, filter, favorit (terpisah dari kode peta di atas) -->
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // DATA CONTOH: ganti dengan toko sungguhan. m = jarak dalam meter, buka/tutup = jam operasional.
+  const TOKO = [
+    { id: "busari",     nama: "Bu Sari",     kat: "Minuman",    m: 400,  rating: 4.9, ulas: 128, buka: "07.00", tutup: "20.00", tag: "Kopi dan teh lokal",         foto: ["kopi-gayo.jpg"],                prod: ["Kopi gayo 250 g"] },
+    { id: "distro",     nama: "Distro Kota", kat: "Fashion",    m: 900,  rating: 4.6, ulas: 54,  buka: "10.00", tutup: "21.00", tag: "Fashion lokal",              foto: ["batik-syal.jpg"],               prod: ["Batik tulis syal"] },
+    { id: "dapurmina",  nama: "Dapur Mina",  kat: "Makanan",    m: 1200, rating: 4.8, ulas: 203, buka: "08.00", tutup: "17.00", tag: "Keripik dan sambal rumahan", foto: ["keripik-tempe.jpg"],            prod: ["Keripik tempe"] },
+    { id: "alora",      nama: "Alora Skin",  kat: "Skincare",   m: 1800, rating: 4.7, ulas: 89,  buka: "09.00", tutup: "19.00", tag: "Skincare bahan alami",       foto: ["serum.jpg", "masker.jpg"],      prod: ["Serum lidah buaya", "Masker bengkuang"] },
+    { id: "batikratna", nama: "Batik Ratna", kat: "Fashion",    m: 2600, rating: 4.8, ulas: 76,  buka: "09.00", tutup: "17.00", tag: "Batik tulis",                foto: ["batik-syal.jpg"],               prod: ["Batik tulis syal"] },
+    { id: "servis",     nama: "Servis Jaya", kat: "Elektronik", m: 3400, rating: 4.5, ulas: 41,  buka: "09.00", tutup: "18.00", tag: "Aksesori gawai",             foto: ["powerbank.jpg", "earphone.jpg"], prod: ["Powerbank 10.000 mAh", "Earphone kabel"] },
+    { id: "rotan",      nama: "Rotan Jaya",  kat: "Fashion",    m: 4500, rating: 4.9, ulas: 63,  buka: "08.00", tutup: "16.00", tag: "Kerajinan rotan",            foto: ["tas-rotan.jpg"],                prod: ["Tas rotan"] }
+  ];
+  const KAT = ["Semua", "Makanan", "Minuman", "Fashion", "Skincare", "Elektronik"];
+  const WARNA = { Makanan: "#F3DDD3", Minuman: "#EFE6D5", Fashion: "#D9E4EA", Skincare: "#F8E8EB", Elektronik: "#E4E1D6" };
+  const JR = { "500 m": 500, "1 km": 1000, "2 km": 2000, "5 km": 5000 };
+  const URUT = [["dekat", "Terdekat"], ["rating", "Rating"], ["buka", "Buka dulu"]];
+  const I = {
+    pin: '<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+    jam: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    hati: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>'
+  };
+  let radius2 = 2000, kat = "Semua", urut = "dekat", q = "", favOnly = false, lokAktif = false;
+
+  const fav = () => S.get("fav_toko", []);
+  const mnt = s => { const [h, m] = s.split(".").map(Number); return h * 60 + m; };
+  const bukaSkrg = t => { const n = new Date(), x = n.getHours() * 60 + n.getMinutes(); return x >= mnt(t.buka) && x < mnt(t.tutup); };
+  const fmt = m => m < 1000 ? m + " m" : (m / 1000).toFixed(1).replace(".", ",") + " km";
+  const waktu = m => m <= 1500 ? Math.round(m / 80) + " menit jalan kaki" : "± " + Math.round(m / 500) + " menit naik motor";
+  const svg = (p, f) => `<svg viewBox="0 0 24 24"${f ? ' style="fill:' + f + '"' : ""}>${p}</svg>`;
+
+  function kartu(t, i) {
+    const bk = bukaSkrg(t), f = fav().includes(t.id);
+    return `<div class="tk" style="animation-delay:${i * 60}ms">
+      <div class="tk-top"><span class="av" style="background:${WARNA[t.kat]}">${esc(t.nama[0])}</span>
+        <div class="grow"><b>${esc(t.nama)}</b><span class="pill2 ${bk ? "ok" : "tt"}">${bk ? "Buka" : "Tutup"}</span><br>
+          <small class="rat">${svg('<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9 12 2"/>')} ${t.rating} (${t.ulas}) · ${t.kat}</small></div>
+        <button class="fav${f ? " on" : ""}" data-fav="${t.id}" aria-label="Favorit">${svg(I.hati)}</button></div>
+      <div class="meta"><span>${svg(I.pin)} ${fmt(t.m)} · ${waktu(t.m)}</span><span>${svg(I.jam)} ${bk ? "Tutup " + t.tutup : "Buka " + t.buka}</span></div>
+      <small style="display:block;margin-bottom:10px">${esc(t.tag)}</small>
+      <div class="ths">${t.foto.map(x => `<span class="th"><img src="../assets/img/${x}" alt="" onerror="this.remove()"></span>`).join("")}<a class="btn s y" href="kategori.html?k=${encodeURIComponent(t.kat)}">Lihat produk</a></div></div>`;
+  }
+
+  function render() {
+    const dalam = TOKO.filter(t => t.m <= radius2).sort((a, b) => a.m - b.m);
+    $("nToko").textContent = dalam.length;
+    $("sDekat").textContent = dalam.length ? fmt(dalam[0].m) : "-";
+    $("sRata").textContent = dalam.length ? fmt(Math.round(dalam.reduce((s, t) => s + t.m, 0) / dalam.length)) : "-";
+    $("sBuka").textContent = dalam.filter(bukaSkrg).length;
+    setLok();
+
+    $("terdekat").innerHTML = dalam.length ? (t => `<div class="near"><div class="lbl">Paling dekat denganmu</div><h2>${esc(t.nama)}</h2>
+      <small>${esc(t.tag)} · ${fmt(t.m)} · ${waktu(t.m)}</small><br><a class="btn s" href="kategori.html?k=${encodeURIComponent(t.kat)}">Lihat produk</a></div>`)(dalam[0]) : "";
+
+    $("katRow").innerHTML = KAT.map(n => `<a href="#" class="fl${kat === n ? " on" : ""}" data-kat="${n}">${n}</a>`).join("")
+      + `<a href="#" class="fl fv${favOnly ? " on" : ""}" data-favonly="1">Favorit saya</a>`;
+    $("urutRow").innerHTML = URUT.map(([k, n]) => `<a href="#" class="fl${urut === k ? " on" : ""}" data-urut="${k}">${n}</a>`).join("");
+
+    let d = dalam.filter(t => (kat === "Semua" || t.kat === kat) && (!favOnly || fav().includes(t.id))
+      && (!q || [t.nama, t.kat, t.tag, ...t.prod].join(" ").toLowerCase().includes(q)));
+    d = d.sort((a, b) => urut === "rating" ? b.rating - a.rating : urut === "buka" ? (bukaSkrg(b) - bukaSkrg(a)) || a.m - b.m : a.m - b.m);
+    $("daftar").innerHTML = d.length ? d.map(kartu).join("") : `<div class="card kosong"><b>Belum ada toko yang cocok</b><br><small>${dalam.length ? "Coba ganti kategori, kata kunci, atau filter favorit." : "Belum ada UMKM dalam radius " + fmt(radius2) + "."}</small>
+      ${radius2 < 5000 ? `<br><a class="btn s y" href="#" data-besar="1">Perbesar radius ke 5 km</a>` : ""}</div>`;
+  }
+  function setLok() { $("lokTxt").textContent = lokAktif ? "Lokasi aktif · radius " + fmt(radius2) : $("lokTxt").textContent; }
+
+  // status lokasi: baca dari peta di atas, tanpa mengubahnya
+  let n = 0;
+  const cek = setInterval(() => {
+    n++;
+    let ada = false;
+    try { ada = typeof lingkaran !== "undefined" && !!lingkaran; } catch (e) {}
+    if (ada) { lokAktif = true; setLok(); clearInterval(cek); }
+    else if (n > 20) { $("lokTxt").textContent = "Lokasi belum aktif · izinkan akses lokasi"; clearInterval(cek); }
+  }, 500);
+
+  document.querySelectorAll(".chip").forEach(c => { const m = JR[c.textContent.trim()]; if (m) c.addEventListener("click", () => { radius2 = m; render(); }); });
+  $("cariToko").oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-kat],[data-urut],[data-favonly],[data-fav],[data-besar]");
+    if (!a) return;
+    e.preventDefault();
+    const d = a.dataset;
+    if (d.kat) kat = d.kat;
+    else if (d.urut) urut = d.urut;
+    else if (d.favonly) favOnly = !favOnly;
+    else if (d.besar) { const c = [...document.querySelectorAll(".chip")].find(x => x.textContent.trim() === "5 km"); if (c) c.click(); return; }
+    else if (d.fav) { const f = fav(), i = f.indexOf(d.fav); i < 0 ? f.push(d.fav) : f.splice(i, 1); S.set("fav_toko", f); toast(i < 0 ? "Ditambahkan ke favorit" : "Dihapus dari favorit"); }
+    render();
+  });
+  render();
+})();
+</script>

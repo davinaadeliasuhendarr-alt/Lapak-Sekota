@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | Lapak Sekota</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--pink:#F8E8EB;--pink2:#EFD0D7;--pinkd:#B8667A}
+.sub b{color:var(--ink)}
+.ic{width:34px;height:34px;border-radius:50%;background:var(--pink);color:var(--pinkd);display:grid;place-items:center;flex:none}
+.ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdr{display:flex;align-items:center;gap:10px;margin-bottom:12px}.hdr h2{margin:0;font-size:13px}
+.kecilLink{font-size:11px}
+.opsi{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:16px;margin-bottom:8px;background:#fff;cursor:pointer}
+.opsi::after{content:"";order:3;width:16px;height:16px;border-radius:50%;border:2px solid #B8C7C1;flex:none}
+.opsi.on{border-color:var(--g);background:var(--sel)}
+.opsi.on::after{border-color:var(--g);background:radial-gradient(var(--g) 40%,transparent 45%)}
+.opsi.off{opacity:.5}
+.opsi .grow b{font-size:12.5px}.opsi .grow small{display:block;font-size:10.5px}
+.opsi .hg{font-size:12px;font-weight:700;white-space:nowrap}
+.opsi .ic{background:var(--pink)}
+.opsi.on .ic{background:#fff}
+.item{display:flex;align-items:center;gap:12px}.item+.item{margin-top:12px}
+.item .grow b{font-size:12.5px}.item .grow small{display:block;font-size:10.5px}
+.stot{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.poin{background:linear-gradient(135deg,#FCF1F3,#F8E8EB);border-color:#F0D5DA}
+.poin .ic{background:#fff}
+.pk{color:var(--pinkd)}
+.sw{position:relative;width:46px;height:26px;flex:none;margin-left:auto}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;z-index:2}
+.sw i{position:absolute;inset:0;border-radius:99px;background:#D9CFD1;transition:.2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw input:checked+i{background:var(--g)}.sw input:checked+i::after{left:23px}
+.sw input:disabled{cursor:not-allowed}
+.info{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:11.5px;line-height:1.5;margin-top:4px}
+.info.bad{background:#FBEAE7;color:#B04A3F;font-weight:600}
+.qlogo{display:inline-block;font:800 11px var(--f);letter-spacing:1.5px;color:var(--pinkd);border:1.5px solid var(--pink2);background:#fff;border-radius:6px;padding:2px 7px;margin-right:4px}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chips2 a{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:12px;font-weight:600}
+.chips2 a.on{border-color:var(--g);background:var(--sel);color:var(--g)}
+.ov{position:fixed;inset:0;background:rgba(20,30,27,.5);display:none;align-items:flex-end;justify-content:center;z-index:80}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:390px;border-radius:24px 24px 0 0;padding:20px;max-height:92vh;overflow:auto}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ph h2{margin:0;font-size:15px}
+.sim{background:#F3EBDD;color:#8A6D2F;border-radius:12px;padding:9px 12px;font-size:11px;font-weight:600;margin-bottom:12px}
+.qrbox{width:200px;height:200px;margin:12px auto;padding:6px;background:#fff;border:1px solid var(--line);border-radius:16px}.qrbox svg{width:100%;height:100%;display:block}
+.amt{font:700 24px var(--serif);margin:4px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px}.kv:last-of-type{border:0}
+.va{font:700 16px monospace;letter-spacing:1px}
+</style>
+<main class="app">
+<h1><a class="back" href="08-keranjang.html">‹</a>Checkout</h1><p class="sub" id="sub"></p>
+<div id="ptBanner"></div>
+
+<div class="card">
+  <div class="hdr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><h2>Alamat pengiriman</h2><a class="g b kecilLink" href="#" id="ubahAlamat" style="margin-left:auto">Ubah</a></div>
+  <div id="alamatLihat"></div>
+  <div id="alamatForm" style="display:none">
+    <input id="aNama" placeholder="Nama penerima">
+    <input id="aTelp" type="tel" placeholder="Nomor HP, contoh 081234567890">
+    <input id="aAlamat" placeholder="Alamat lengkap (jalan, no, kelurahan, kota)">
+    <div class="row"><a class="btn o" href="#" id="batalA" style="margin:0">Batal</a><a class="btn" href="#" id="simpanA" style="margin:0">Simpan alamat</a></div>
+  </div>
+</div>
+
+<div class="card"><div class="hdr"><span class="ic"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><h2>Pengiriman</h2></div><div id="kirim"></div></div>
+
+<div id="toko"></div>
+
+<div class="card poin" id="poinBox"></div>
+
+<div class="card"><div class="hdr"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></span><h2>Pembayaran</h2></div><div id="bayar"></div><div id="detailBayar"></div></div>
+
+<div class="card" id="ringkas"></div>
+</main>
+<div class="sticky"><a class="btn" href="#" id="bayarBtn">Bayar</a></div>
+<div class="ov" id="mBayar"><div class="sheet" id="panel"></div></div>
+
+<script src="../js/app.js"></script>
+<script>
+const NILAI = 100; // 1 poin = potongan Rp100
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const jam = d => pad(d.getHours()) + "." + pad(d.getMinutes());
+const tgl = (d, o) => d.toLocaleDateString("id-ID", o || { day: "numeric", month: "long", year: "numeric" });
+const sama = (a, b) => a.toDateString() === b.toDateString();
+const bulat5 = ms => new Date(Math.round(ms / 300000) * 300000);
+const hariLabel = d => { const n = new Date(); if (sama(d, n)) return "Hari ini"; return sama(d, new Date(n.getTime() + 864e5)) ? "Besok" : tgl(d, { day: "numeric", month: "long" }); };
+
+/* ---------- Data ---------- */
+// Ambil data produk dari keranjang
+const PT = S.get("checkout_patungan", null);
+const CART = KRJ.get();
+
+// Ubah harga menjadi angka
+const angkaHarga = harga => {
+  if (typeof harga === "number") return harga;
+  return parseInt(String(harga || "").replace(/\D/g, "")) || 0;
+};
+
+// Produk keranjang dikelompokkan berdasarkan toko
+const tokoKeranjang = {};
+
+CART.forEach((p, i) => {
+  const namaToko = p.penjual || "Toko";
+
+  if (!tokoKeranjang[namaToko]) {
+    tokoKeranjang[namaToko] = {
+      id: "keranjang-" + namaToko,
+      nama: namaToko,
+      jarak: "-",
+      items: []
+    };
+  }
+
+  tokoKeranjang[namaToko].items.push({
+    id: "cart-" + i,
+    cartIndex: i,
+    nama: p.nama,
+    variasi: "Produk keranjang",
+    qty: Number(p.qty || 1),
+    harga: angkaHarga(p.harga),
+    foto: p.foto || "",
+    c: "",
+    sumber: "keranjang",
+    dipilih: true
+  });
+});
+
+// Masukkan produk patungan jika checkout berasal dari patungan
+if (PT) {
+  const namaToko = PT.toko.nama;
+
+  if (!tokoKeranjang[namaToko]) {
+    tokoKeranjang[namaToko] = {
+      id: "patungan-" + PT.id,
+      nama: namaToko,
+      jarak: PT.toko.jarak || "-",
+      items: []
+    };
+  }
+
+  tokoKeranjang[namaToko].items.push({
+    id: "patungan-" + PT.id,
+    nama: PT.produk,
+    variasi: "Harga patungan",
+    qty: PT.qty,
+    harga: PT.hargaPatungan,
+    foto: PT.foto,
+    c: PT.c || "",
+    sumber: "patungan",
+    dipilih: true
+  });
+}
+
+let TOKO = Object.values(tokoKeranjang);
+
+let SUB = 0;
+let JML = 0;
+
+// Hitung hanya produk yang dipilih
+function hitungPilihan() {
+  const terpilih = TOKO.map(tk => ({
+    ...tk,
+    items: tk.items.filter(i => i.dipilih)
+  })).filter(tk => tk.items.length);
+
+  SUB = terpilih.reduce(
+    (total, tk) => total + tk.items.reduce(
+      (jumlah, i) => jumlah + i.harga * i.qty, 0
+    ), 0
+  );
+
+  JML = terpilih.reduce((total, tk) => total + tk.items.length, 0);
+
+  return terpilih;
+}
+
+hitungPilihan();
+
+const KIRIM_SEMUA = [
+  { nama: "Kurir lokal",   ket: "Estimasi minimal 3 hari",  ongkir: 5000,  ik: "truk" },
+  { nama: "Kurir ekspres", ket: "Estimasi sekitar 2–3 jam", ongkir: 12000, ik: "kilat" },
+  { nama: "Ambil di toko", ket: "Gratis, ambil sendiri",    ongkir: 0,     ik: "toko" }
+];
+// Mode patungan: pengiriman bersama (ongkir dibagi peserta) atau ambil di toko
+const KIRIM = PT
+  ? [
+      { nama: "Kurir lokal", ket: "Pengiriman bersama peserta patungan", ongkir: PT.ongkir, ik: "truk" },
+      KIRIM_SEMUA[2]
+    ]
+  : KIRIM_SEMUA;
+
+const BAYAR = [
+  { id: "qris",     nama: "QRIS",                  ket: "Bayar lewat e-wallet atau m-banking", ik: "qr" },
+  { id: "bank",     nama: "Transfer bank",         ket: "Virtual account",                     ik: "bank" },
+  { id: "cod",      nama: "Bayar di tempat (COD)", ket: "Khusus kurir, tidak untuk ambil di toko", ik: "uang" },
+  { id: "paylater", nama: "PayLater",              ket: "Bayar nanti tanpa bunga (simulasi)",  ik: "kalender" }
+];
+const BANK = ["BCA", "BNI", "BRI", "Mandiri"];
+const BANKVA = { BCA: "80777", BNI: "8808", BRI: "26215", Mandiri: "88908" };
+const TENOR = [1, 3, 6];
+const LIMIT = 1000000; // limit PayLater contoh
+
+const IC = {
+  truk: '<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+  kilat: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+  toko: '<path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>',
+  bintang: '<polygon points="12 2 15 9 22 9.3 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9.3 9 9 12 2"/>',
+  qr: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/>',
+  bank: '<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/>',
+  uang: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  kalender: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'
+};
+const ik = n => `<span class="ic"><svg viewBox="0 0 24 24">${IC[n]}</svg></span>`;
+
+const u = user() || { nama: "", email: "" }, kunciA = "alamat_" + u.email;
+let k = Math.max(0, KIRIM.findIndex(x => x.nama === S.get("pil_kirim_n", "Kurir lokal"))), b = S.get("pil_bayar", 0), bank = S.get("pil_bank", ""), tenor = S.get("pil_tenor", 1), pakaiP = false;
+const vaMap = {}, saldo = () => S.get("poin", 120);
+const adaCOD = () => KIRIM[k].nama !== "Ambil di toko";
+const terpakai = () => S.get("paylater_terpakai", 0), sisaLimit = () => LIMIT - terpakai();
+if (!KIRIM[k]) k = 0; if (!BAYAR[b]) b = 0;
+if (!adaCOD() && BAYAR[b].id === "cod") b = 0;
+
+/* ---------- Estimasi (rumus sama dengan halaman Pesanan Dibuat) ---------- */
+function estimasi(i, w, panjang) {
+  if (typeof i === "number") i = KIRIM[i].nama === "Kurir lokal" ? 0 : KIRIM[i].nama === "Kurir ekspres" ? 1 : 2;
+  if (i === 0) {
+    const hari = 3 + (new Date(w).getHours() >= 17 ? 1 : 0), d = new Date(w + hari * 864e5);
+    return panjang ? "Estimasi tiba " + tgl(d, { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : "tiba " + tgl(d, { weekday: "short", day: "numeric", month: "short" });
+  }
+  if (i === 1) { const a = bulat5(w + 2 * 36e5), c = bulat5(w + 3 * 36e5); return (panjang ? "Estimasi tiba " : "tiba ") + hariLabel(a).toLowerCase() + " pukul " + jam(a) + "–" + jam(c); }
+  const d = bulat5(w + 45 * 6e4); return (panjang ? "Siap diambil sekitar " : "siap ") + hariLabel(d).toLowerCase() + " pukul " + jam(d);
+}
+
+/* ---------- Hitung otomatis ---------- */
+function hitung() {
+  const ong = KIRIM[k].ongkir;
+  const maksPoin = Math.min(saldo(), Math.floor(SUB / NILAI)); // tidak melebihi saldo atau subtotal produk
+  const pakai = pakaiP ? maksPoin : 0, pot = pakai * NILAI, total = SUB + ong - pot;
+  return { ong, maksPoin, pakai, pot, total, dapat: Math.floor(total / 1000) };
+}
+
+/* ---------- Tampilan ---------- */
+function tampil() {
+  const h = hitung();
+  $("ptBanner").innerHTML = PT ? `<div class="card" style="background:var(--pink);border-color:var(--pink2)"><div class="hdr">${ik("bintang")}<h2>Pesanan patungan</h2><a class="g b kecilLink" href="#" data-act="lepasPT" style="margin-left:auto">Bukan patungan?</a></div><small>Target orang terpenuhi, harga sudah turun 10%. Kamu hemat <b>${rp(PT.hemat)}</b> dibanding harga normal.</small></div>` : "";
+  $("sub").innerHTML = `<b>${JML} produk</b> dari <b>${TOKO.length} toko</b>`;
+
+  $("kirim").innerHTML = KIRIM.map((d, i) => `<div class="opsi${i === k ? " on" : ""}" data-k="${i}">${ik(d.ik)}<div class="grow"><b>${d.nama}</b><small>${d.ket} · ${estimasi(i, Date.now())}</small></div><span class="hg">${d.ongkir ? rp(d.ongkir) : "Gratis"}</span></div>`).join("")
+    + (!adaCOD() ? `<div class="info">Setelah pesanan dikonfirmasi, info pengambilan di toko tampil di halaman pesanan.</div>` : "");
+
+  const TOKO_TAMPIL = hitungPilihan();
+
+$("toko").innerHTML = `
+  <div class="card">
+    <div class="hdr">
+      <span class="ic">✓</span>
+      <h2>Pilih produk yang ingin dibayar</h2>
+    </div>
+    <small>Pilih produk yang ingin kamu checkout. Produk yang tidak dipilih tetap tersimpan.</small>
+  </div>
+` + TOKO.map(tk => `
+  <div class="card">
+    <div class="hdr">
+      ${ik("toko")}
+      <div>
+        <h2>${esc(tk.nama)}</h2>
+        <small>${esc(tk.jarak)} dari alamatmu</small>
+      </div>
+    </div>
+
+    ${tk.items.map(i => `
+      <div class="item">
+        <input
+          type="checkbox"
+          data-pilih="${esc(i.id)}"
+          ${i.dipilih ? "checked" : ""}
+          style="width:18px;height:18px;flex:none"
+        >
+
+        <span class="foto ${i.c}">
+          <img src="../assets/img/${esc(i.foto)}" alt=""
+            onerror="this.remove()">
+        </span>
+
+        <div class="grow">
+          <b>${esc(i.nama)}</b>
+          <small>
+            ${esc(i.variasi)} · Jumlah ${i.qty} ·
+            ${rp(i.harga)} / item
+          </small>
+        </div>
+
+        <b>${rp(i.harga * i.qty)}</b>
+      </div>
+    `).join("")}
+
+    <div class="row stot">
+      <small>Subtotal ${esc(tk.nama)}</small>
+      <b>${rp(tk.items.filter(i => i.dipilih).reduce(
+        (s, i) => s + i.harga * i.qty, 0
+      ))}</b>
+    </div>
+  </div>
+`).join("");
+
+  $("poinBox").innerHTML = `<div class="hdr">${ik("bintang")}<h2>Poin belanja</h2><label class="sw"><input type="checkbox" id="pakaiPoin" ${pakaiP ? "checked" : ""} ${h.maksPoin <= 0 ? "disabled" : ""}><i></i></label></div>
+    <div class="row"><small>Saldo poin</small><b>${saldo()} poin · ${rp(saldo() * NILAI)}</b></div>
+    <div class="row"><small>Bisa dipakai di pesanan ini</small><b>${h.maksPoin} poin · ${rp(h.maksPoin * NILAI)}</b></div>
+    ${h.pakai ? `<div class="row"><small>Poin digunakan</small><b class="pk">${h.pakai} poin (-${rp(h.pot)})</b></div>` : ""}
+    <div class="row"><small>Estimasi poin didapat</small><b>+${h.dapat} poin</b></div>
+    <small style="display:block;margin-top:8px">1 poin = Rp100. Poin tidak bisa melebihi saldo atau subtotal produk.</small>`;
+
+  $("bayar").innerHTML = BAYAR.map((d, i) => `<div class="opsi${i === b ? " on" : ""}${d.id === "cod" && !adaCOD() ? " off" : ""}" data-b="${i}">${ik(d.ik)}<div class="grow"><b>${d.id === "qris" ? '<span class="qlogo">QRIS</span>' : d.nama}</b><small>${d.ket}</small></div></div>`).join("");
+  $("detailBayar").innerHTML = detailBayar(h);
+
+  $("ringkas").innerHTML = `<h2>Ringkasan biaya</h2>
+    <div class="row"><small>Subtotal produk</small><b>${rp(SUB)}</b></div>
+    <div class="row"><small>Ongkos kirim</small><b>${h.ong ? rp(h.ong) : "Gratis"}</b></div>
+    ${h.pot ? `<div class="row"><small>Potongan poin (${h.pakai} poin)</small><b class="pk">-${rp(h.pot)}</b></div>` : ""}
+    <div class="row stot"><b style="font-size:14px">Total pembayaran</b><b style="font-size:16px">${rp(h.total)}</b></div>
+    <small style="display:block;margin-top:8px">Kamu akan dapat sekitar +${h.dapat} poin dari pesanan ini.</small>`;
+
+  const CTA = { qris: "Bayar dengan QRIS", bank: "Lanjut ke pembayaran", cod: "Konfirmasi pesanan", paylater: "Konfirmasi PayLater" };
+  $("bayarBtn").textContent = CTA[BAYAR[b].id] + " · " + rp(h.total);
+  S.set("pil_kirim_n", KIRIM[k].nama); S.set("pil_bayar", b); S.set("pil_bank", bank); S.set("pil_tenor", tenor);
+}
+
+function detailBayar(h) {
+  const m = BAYAR[b].id;
+  if (m === "qris") return `<div class="info"><span class="qlogo">QRIS</span>Kode QR muncul setelah kamu menekan tombol bayar. Nominal: <b>${rp(h.total)}</b>.</div>`;
+  if (m === "bank") {
+    let x = `<small style="display:block;margin:6px 0 0">Pilih bank</small><div class="chips2">${BANK.map(n => `<a href="#" class="${bank === n ? "on" : ""}" data-bank="${n}">${n}</a>`).join("")}</div>`;
+    if (!bank) return x + `<div class="info">Pilih salah satu bank untuk melihat nomor Virtual Account.</div>`;
+    if (!vaMap[bank]) vaMap[bank] = BANKVA[bank] + String(Math.floor(Math.random() * 1e10)).padStart(10, "0");
+    return x + `<div class="info"><div class="kv"><small>Bank</small><b>${bank}</b></div><div class="kv"><small>Nomor Virtual Account</small><b class="va">${vaMap[bank].replace(/(\d{4})(?=\d)/g, "$1 ")}</b></div>
+      <div class="kv"><small>Nama penerima</small><b>Lapak Sekota (simulasi)</b></div><div class="kv"><small>Nominal</small><b>${rp(h.total)}</b></div><div class="kv"><small>Batas waktu</small><b>24 jam setelah pesanan dibuat</b></div>
+      <a class="btn s o" href="#" data-act="salin" style="margin-top:8px">Salin nomor pembayaran</a><small style="display:block;margin-top:8px">Nomor ini simulasi, belum terhubung ke payment gateway.</small></div>`;
+  }
+  if (m === "cod") return adaCOD()
+    ? `<div class="info">Bayar saat barang diterima. Total yang harus dibayar: <b>${rp(h.total)}</b>.</div>`
+    : `<div class="info bad">COD tidak tersedia untuk Ambil di toko.</div>`;
+  const cic = Math.ceil(h.total / tenor), tempo = new Date(); tempo.setMonth(tempo.getMonth() + 1);
+  return `<div class="info"><div class="kv"><small>Limit PayLater</small><b>${rp(LIMIT)}</b></div><div class="kv"><small>Sisa limit</small><b>${rp(sisaLimit())}</b></div><div class="kv"><small>Nominal transaksi</small><b>${rp(h.total)}</b></div></div>
+    <small style="display:block;margin:10px 0 0">Pilih tenor</small><div class="chips2">${TENOR.map(n => `<a href="#" class="${tenor === n ? "on" : ""}" data-tenor="${n}">${n === 1 ? "Bayar bulan depan" : n + "x cicilan"}</a>`).join("")}</div>
+    <div class="info"><div class="kv"><small>Estimasi cicilan</small><b>${rp(cic)} x ${tenor}</b></div><div class="kv"><small>Jatuh tempo pertama</small><b>${tgl(tempo)}</b></div>${tenor > 1 ? `<small>Berikutnya tiap bulan di tanggal yang sama.</small>` : ""}<small style="display:block;margin-top:6px">Tanpa bunga. Limit dan tagihan ini simulasi.</small></div>
+    ${h.total > sisaLimit() ? `<div class="info bad" style="margin-top:8px">Limit PayLater tidak mencukupi. Pilih metode pembayaran lain.</div>` : ""}`;
+}
+
+/* ---------- Alamat ---------- */
+const alamat = () => S.get(kunciA, { nama: u.nama, telp: "08xx xxxx xxxx", alamat: "Jl. Contoh No. 12, kelurahan, kecamatan, kota" });
+function tampilAlamat() { const a = alamat(); $("alamatLihat").innerHTML = `<b>${esc(a.nama)} · ${esc(a.telp)}</b><br><small>${esc(a.alamat)}</small>`; }
+$("ubahAlamat").onclick = e => {
+  e.preventDefault(); const a = alamat();
+  $("aNama").value = a.nama; $("aTelp").value = a.telp; $("aAlamat").value = a.alamat;
+  $("alamatLihat").style.display = "none"; $("alamatForm").style.display = "block";
+};
+$("batalA").onclick = e => { e.preventDefault(); $("alamatForm").style.display = "none"; $("alamatLihat").style.display = "block"; };
+$("simpanA").onclick = e => {
+  e.preventDefault();
+  const nama = $("aNama").value.trim(), telp = $("aTelp").value.trim(), almt = $("aAlamat").value.trim();
+  if (!nama || !telp || !almt) return toast("Lengkapi nama, nomor HP, dan alamat");
+  S.set(kunciA, { nama, telp, alamat: almt }); tampilAlamat(); $("batalA").click(); toast("Alamat disimpan");
+};
+
+/* ---------- Pembayaran (simulasi) ---------- */
+function qrSvg(seed) { // QR contoh: bentuknya mirip QR tapi TIDAK bisa dipindai
+  const n = 25, r = (s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(seed);
+  const finder = (x, y) => {
+    for (const [ox, oy] of [[0, 0], [18, 0], [0, 18]]) {
+      const lx = x - ox, ly = y - oy;
+      if (lx >= 0 && lx < 7 && ly >= 0 && ly < 7) return (lx == 0 || lx == 6 || ly == 0 || ly == 6 || (lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4)) ? 1 : 0;
+      if (lx >= -1 && lx <= 7 && ly >= -1 && ly <= 7) return 0;
+    }
+    return -1;
+  };
+  let d = "";
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const f = finder(x, y); if (f === 1 || (f === -1 && r() > 0.52)) d += `M${x} ${y}h1v1h-1z`; }
+  return `<svg viewBox="-2 -2 29 29" shape-rendering="crispEdges"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><path d="${d}" fill="#27332F"/></svg>`;
+}
+let aktif = null, timer = null;
+function bukaPanel(m) {
+  const h = hitung(), batas = Date.now() + (m === "qris" ? 15 * 6e4 : 24 * 36e5), d = new Date(batas);
+  aktif = { m, batas };
+  const tutupLink = `<a class="g b kecilLink" href="#" data-act="tutupPanel">Tutup</a>`;
+  const aksi = `<a class="btn" href="#" id="konfirmBayar" data-act="sudahBayar">Saya sudah ${m === "qris" ? "bayar" : "transfer"} (simulasi)</a><a class="btn o" href="#" data-act="tutupPanel">Kembali ke checkout</a>`;
+  $("panel").innerHTML = m === "qris"
+    ? `<div class="ph"><h2>Pembayaran QRIS</h2>${tutupLink}</div><div class="sim">Mode simulasi: QR ini contoh dan tidak bisa dipindai. Tombol di bawah tidak memeriksa pembayaran sungguhan.</div>
+       <div style="text-align:center"><span class="qlogo">QRIS</span><div class="qrbox">${qrSvg(h.total + Math.floor(Date.now() / 1000))}</div><div class="amt">${rp(h.total)}</div>
+       <small>Bayar sebelum <b>${jam(d)}</b> · sisa <b id="cd"></b></small></div>${aksi}`
+    : `<div class="ph"><h2>Transfer ${esc(bank)}</h2>${tutupLink}</div><div class="sim">Mode simulasi: nomor ini contoh dan belum terhubung ke payment gateway.</div>
+       <div class="kv"><small>Bank</small><b>${esc(bank)}</b></div><div class="kv"><small>Nomor Virtual Account</small><b class="va">${vaMap[bank].replace(/(\d{4})(?=\d)/g, "$1 ")}</b></div>
+       <div class="kv"><small>Nama penerima</small><b>Lapak Sekota (simulasi)</b></div><div class="kv"><small>Nominal</small><b>${rp(h.total)}</b></div>
+       <div class="kv"><small>Batas waktu</small><b>${tgl(d, { day: "numeric", month: "short" })}, ${jam(d)} · <span id="cd"></span></b></div>
+       <a class="btn s o" href="#" data-act="salin">Salin nomor pembayaran</a><div style="height:6px"></div>${aksi}`;
+  $("mBayar").classList.add("on"); clearInterval(timer); timer = setInterval(tick, 1000); tick();
+}
+function tick() {
+  const cd = $("cd"); if (!aktif || !cd) return;
+  const sisa = aktif.batas - Date.now();
+  if (sisa <= 0) { cd.textContent = "waktu habis"; $("konfirmBayar").style.opacity = .5; return; }
+  const s = Math.floor(sisa / 1000), j = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  cd.textContent = (j ? pad(j) + ":" : "") + pad(m) + ":" + pad(s % 60);
+}
+function tutupPanel() { clearInterval(timer); aktif = null; $("mBayar").classList.remove("on"); }
+
+function buatPesanan(statusBayar) {
+  const h = hitung(), w = Date.now(), m = BAYAR[b];
+  const o = {
+    id: "LS-" + new Date().getFullYear() + "-" + Math.floor(10000 + Math.random() * 90000), waktu: w, maju: 0,
+    kirim: KIRIM[k].nama, estimasi: estimasi(k, w, true), bayar: m.nama, bank: m.id === "bank" ? bank : "", statusBayar,
+    subtotal: SUB, ongkir: h.ong, poinDipakai: h.pakai, potongan: h.pot, total: h.total, poinDapat: h.dapat,
+    toko: TOKO, alamat: alamat()
+  };
+  if (m.id === "bank") o.va = vaMap[bank];
+  if (PT) { // tandai patungan sudah dipesan
+    o.patunganId = PT.id; o.hematPatungan = PT.hemat;
+    const sl = S.get("pt_selesai", {}); sl[PT.id] = { pesanan: o.id, waktu: w }; S.set("pt_selesai", sl); S.set("checkout_patungan", null);
+  }
+  if (m.id === "paylater") { const t = new Date(w); t.setMonth(t.getMonth() + 1); Object.assign(o, { tenor, cicilan: Math.ceil(h.total / tenor), jatuhTempo: t.getTime() }); S.set("paylater_terpakai", terpakai() + h.total); }
+  S.set("poin", saldo() - h.pakai + h.dapat);
+  S.set("pesanan_pilihan", o);
+  location.href = "10-pesanan-dibuat.html";
+}
+function bayarSekarang() {
+  const m = BAYAR[b].id, h = hitung();
+  if (m === "qris") return bukaPanel("qris");
+  if (m === "bank") return bank ? bukaPanel("bank") : toast("Pilih bank dulu");
+  if (m === "cod") return adaCOD() ? buatPesanan("Belum dibayar") : toast("COD tidak tersedia untuk Ambil di toko");
+  if (h.total > sisaLimit()) return toast("Limit PayLater tidak mencukupi");
+  buatPesanan("PayLater aktif");
+}
+
+/* ---------- Event ---------- */
+document.addEventListener("click", e => {
+  if (e.target.classList.contains("ov")) return tutupPanel();
+  const a = e.target.closest("[data-k],[data-b],[data-bank],[data-tenor],[data-act]");
+  if (!a) return;
+  e.preventDefault();
+  const d = a.dataset;
+  if (d.k !== undefined) { k = +d.k; if (!adaCOD() && BAYAR[b].id === "cod") b = 0; tampil(); }
+  else if (d.b !== undefined) {
+    if (a.classList.contains("off")) { k = 0; b = +d.b; tampil(); return toast("Pengiriman diganti ke Kurir lokal karena COD khusus kurir"); }
+    b = +d.b; tampil();
+  }
+  else if (d.bank) { bank = d.bank; tampil(); }
+  else if (d.tenor) { tenor = +d.tenor; tampil(); }
+  else if (d.act === "salin") {
+    const no = (vaMap[bank] || "");
+    (navigator.clipboard ? navigator.clipboard.writeText(no) : Promise.reject()).then(() => toast("Nomor pembayaran disalin"), () => toast("Gagal menyalin, salin manual ya"));
+  }
+  else if (d.act === "lepasPT") { S.set("checkout_patungan", null); location.reload(); }
+  else if (d.act === "tutupPanel") tutupPanel();
+  else if (d.act === "sudahBayar") {
+    if (aktif && Date.now() > aktif.batas) return toast("Waktu pembayaran habis, kembali dan coba lagi");
+    buatPesanan("Dibayar (simulasi)");
+  }
+});
+document.addEventListener("change", e => { if (e.target.id === "pakaiPoin") { pakaiP = e.target.checked; tampil(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") tutupPanel(); });
+$("bayarBtn").onclick = e => { e.preventDefault(); bayarSekarang(); };
+
+if (PT) document.querySelector(".back").href = "04-patungan-belanja.html";
+
+// Nonaktifkan tombol bayar jika belum ada produk yang dipilih
+if (JML === 0) {
+  $("bayarBtn").style.opacity = ".5";
+  $("bayarBtn").style.pointerEvents = "none";
+} else {
+  $("bayarBtn").style.opacity = "1";
+  $("bayarBtn").style.pointerEvents = "auto";
+}
+
+tampilAlamat();
+tampil();
+</script>

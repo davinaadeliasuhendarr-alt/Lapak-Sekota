@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.dataset.tema = localStorage.getItem("ls_tema") || "terang";</script>
+<title>Keranjang | Lapak Sekota</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+/* ===== Tambahan tampilan keranjang (tidak mengubah style.css) ===== */
+.it{position:relative;border:1px solid #EFEBE4;box-shadow:0 6px 20px rgba(39,51,47,.06);animation:masuk .4s both}
+.it .foto{width:64px;height:64px;border-radius:16px;flex:none;overflow:hidden}
+.it .foto img{width:100%;height:100%;object-fit:cover}
+.it .toko{color:var(--mute);font-size:11px}
+.it .line{display:inline-block;margin-left:4px;color:var(--mute);font-size:11px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.del{background:none;border:0;padding:4px;color:var(--mute);cursor:pointer;display:flex;align-items:center;gap:4px;font:600 11px var(--f)}
+.del svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.del:hover{color:#B04A3F}
+.qty span.bump{display:inline-block;animation:bump .3s}
+@keyframes bump{50%{transform:scale(1.4)}}
+@keyframes masuk{from{opacity:0;transform:translateY(8px)}}
+.still .it{animation:none}
+.clr{text-align:right;margin:-2px 2px 12px}
+.clr button{background:none;border:0;color:var(--mute);font:600 11.5px var(--f);cursor:pointer;text-decoration:underline}
+.kosong{text-align:center;padding:30px 18px!important}
+.kosong svg{width:84px;height:84px;margin:0 auto 10px;display:block;fill:none;stroke:var(--g);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kosong svg .f{fill:var(--sel);stroke:none}
+.rk{margin:6px 0 14px}
+.rk h2{font-size:15px;margin:0 0 8px}
+.rk .sc{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px}
+.rk .sc::-webkit-scrollbar{display:none}
+.rk .k{flex:none;width:128px;background:#fff;border:1px solid #EFEBE4;border-radius:18px;padding:8px;box-shadow:0 4px 14px rgba(39,51,47,.05)}
+.rk .im{display:block;height:84px;border-radius:12px;background:var(--sel);overflow:hidden}
+.rk img{width:100%;height:100%;object-fit:cover;display:block}
+.rk b{display:block;font-size:12px;line-height:1.3;margin-top:7px}
+.rk small{color:var(--mute);font-size:10.5px}
+.rk em{display:block;font:700 12.5px var(--f);font-style:normal;color:var(--g);margin:2px 0 7px}
+.rk button{width:100%;border:1px solid var(--g);background:none;color:var(--g);border-radius:99px;padding:6px;font:700 11.5px var(--f);cursor:pointer}
+.rk button:active{background:var(--g);color:#fff}
+.struk{position:relative;border:1px solid #EFEBE4;box-shadow:0 6px 20px rgba(39,51,47,.06)}
+.struk .row:nth-child(2){padding-top:10px;margin-top:10px;border-top:1.5px dashed #E3DDD2}
+.poin{display:flex;gap:8px;align-items:center;margin-top:12px;background:#F8E8EB;color:#B8667A;border-radius:14px;padding:9px 12px;font-size:12px;font-weight:600}
+.poin[hidden]{display:none}
+.poin svg{flex:none;width:16px;height:16px;fill:currentColor}
+#btnBayar{display:flex;justify-content:space-between;align-items:center;padding-left:22px;padding-right:22px}
+#btnBayar span{font-variant-numeric:tabular-nums;opacity:.95}
+.snack{position:fixed;left:50%;bottom:98px;transform:translate(-50%,16px);width:calc(100% - 32px);max-width:358px;background:#27332F;color:#fff;border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;box-shadow:0 12px 28px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+.snack.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.snack button{background:none;border:0;color:#9FD0BD;font:700 12.5px var(--f);cursor:pointer}
+[data-tema="gelap"] .rk .k{background:#1F2825;border-color:#2E3A36}
+[data-tema="gelap"] .poin{background:#3A2A2F;color:#F0B5C2}
+button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main class="app">
+<h1><a class="back" href="../index.html">‹</a>Keranjang</h1><p class="sub" id="jumlahProduk">0 produk</p>
+
+<div id="daftar"></div>
+<div class="rk" id="rekom" hidden></div>
+
+<div class="card struk"><div class="row"><small>Subtotal</small><b id="subtotal">Rp0</b></div><div class="row"><b>Total</b><b id="total">Rp0</b></div><small class="m">Voucher dan ongkir dipilih di halaman checkout.</small>
+  <div class="poin" id="poinInfo" hidden><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><span id="poinTeks"></span></div></div>
+<div class="sticky"><a class="btn" id="btnBayar" href="09-checkout.html">Bayar sekarang</a></div>
+</main>
+<div class="snack" id="snack" role="status"><span id="snackTeks"></span><button type="button" id="snackUndo">Urungkan</button></div>
+
+<script src="../js/produk.js"></script>
+<script src="../js/app.js"></script>
+<script>
+const load = () => KRJ.get();
+const save = (l) => KRJ.set(l);
+const angka = (s) => parseInt(String(s).replace(/\D/g, '')) || 0;
+const rp = (n) => 'Rp' + n.toLocaleString('id-ID');
+const warna = ['', 'c2', 'c3', 'c4'];
+const bersih = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function fotoDari(p) {
+  if (p.foto) return p.foto;
+  const n = bersih(p.nama);
+  const ketemu = PRODUK.find(x => bersih(x.nama) === n)
+    || PRODUK.find(x => bersih(x.nama).includes(n) || n.includes(bersih(x.nama)));
+  return ketemu ? ketemu.foto : '';
+}
+const tokoDari = (p) => p.penjual || ((PRODUK.find(x => bersih(x.nama) === bersih(p.nama)) || {}).penjual || '');
+
+let snap = null, timer = null, ubah = -1, animasi = true;
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+function snack(teks) {
+  document.getElementById('snackTeks').textContent = teks;
+  const s = document.getElementById('snack'); s.classList.add('on');
+  clearTimeout(timer); timer = setTimeout(() => s.classList.remove('on'), 5000);
+}
+
+function render() {
+  const list = load();
+  const wadah = document.getElementById('daftar');
+  wadah.classList.toggle('still', !animasi);
+
+  if (list.length === 0) {
+    wadah.innerHTML = '<div class="card kosong"><svg viewBox="0 0 64 64"><circle class="f" cx="32" cy="32" r="28"/><path d="M14 16h6l5 24a3 3 0 0 0 3 2h19a3 3 0 0 0 3-2l4-16H22"/><circle cx="29" cy="50" r="2.5"/><circle cx="46" cy="50" r="2.5"/></svg><b>Keranjang masih kosong</b><p class="m">Yuk cari produk dari tetanggamu.</p><a class="btn s y" href="../index.html">Belanja dulu</a></div>';
+  } else {
+    wadah.innerHTML = list.map((p, i) => `
+      <div class="card row it" style="animation-delay:${i * 60}ms">
+        <span class="foto ${warna[i % 4]}">${fotoDari(p) ? `<img src="../assets/img/${fotoDari(p)}" alt="" onerror="this.remove()">` : ''}</span>
+        <div class="grow"><b>${esc(p.nama)}</b><br>${tokoDari(p) ? `<small class="toko">${esc(tokoDari(p))}</small><br>` : ''}<small class="harga">${esc(p.harga)}</small>${Number(p.qty) > 1 ? `<small class="line">× ${p.qty} = ${rp(angka(p.harga) * Number(p.qty))}</small>` : ''}</div>
+        <div class="side">
+          <div class="qty">
+            <button type="button" data-aksi="kurang" data-i="${i}" aria-label="Kurangi">−</button>
+            <span${i === ubah ? ' class="bump"' : ''}>${p.qty}</span>
+            <button type="button" data-aksi="tambah" data-i="${i}" aria-label="Tambah">+</button>
+          </div>
+          <button type="button" class="del" data-aksi="hapus" data-i="${i}" aria-label="Hapus ${esc(p.nama)}"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>Hapus</button>
+        </div>
+      </div>`).join('') + '<div class="clr"><button type="button" data-aksi="kosongkan">Kosongkan keranjang</button></div>';
+  }
+
+  const sub = list.reduce((a, p) => a + angka(p.harga) * Number(p.qty || 1), 0);
+  document.getElementById('jumlahProduk').textContent = list.length + ' produk';
+  document.getElementById('subtotal').textContent = rp(sub);
+  document.getElementById('total').textContent = rp(sub);
+
+  const poin = Math.floor(sub / 1000);
+  document.getElementById('poinInfo').hidden = !poin;
+  document.getElementById('poinTeks').textContent = 'Belanja ini dapat minimal ' + poin.toLocaleString('id-ID') + ' poin';
+
+  const bayar = document.getElementById('btnBayar');
+  bayar.innerHTML = 'Bayar sekarang' + (sub ? '<span>' + rp(sub) + '</span>' : '');
+  bayar.style.opacity = list.length ? 1 : .5;
+  bayar.style.pointerEvents = list.length ? 'auto' : 'none';
+
+  // rekomendasi: produk lain yang belum ada di keranjang
+  const ada = new Set(list.map(p => bersih(p.nama)));
+  const lain = (typeof PRODUK !== 'undefined' ? PRODUK : []).filter(x => !ada.has(bersih(x.nama))).slice(0, 6);
+  const rk = document.getElementById('rekom');
+  rk.hidden = !lain.length;
+  rk.innerHTML = lain.length ? '<h2>Tambah dari tetanggamu</h2><div class="sc">' + lain.map(x => `<div class="k"><span class="im"><img src="../assets/img/${esc(x.foto)}" alt="" loading="lazy" onerror="this.remove()"></span><b>${esc(x.nama)}</b><small>${esc(x.penjual)}</small><em>${esc(x.harga)}</em><button type="button" data-tambah="${esc(x.nama)}">+ Tambah</button></div>`).join('') + '</div>' : '';
+  animasi = false; ubah = -1;
+}
+
+document.getElementById('daftar').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-aksi]');
+  if (!b) return;
+  const list = load();
+  snap = JSON.stringify(list);
+  const a = b.dataset.aksi, i = +b.dataset.i;
+  if (a === 'kosongkan') { save([]); snack('Keranjang dikosongkan'); }
+  else if (a === 'hapus') { const n = list[i].nama; list.splice(i, 1); save(list); snack(n + ' dihapus'); }
+  else {
+    list[i].qty = Number(list[i].qty || 1) + (a === 'tambah' ? 1 : -1);
+    ubah = i;
+    if (list[i].qty <= 0) { const n = list[i].nama; list.splice(i, 1); snack(n + ' dihapus'); ubah = -1; }
+    save(list);
+  }
+  render();
+});
+
+// tambah produk dari rekomendasi
+document.getElementById('rekom').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tambah]'); if (!b) return;
+  const p = PRODUK.find(x => x.nama === b.dataset.tambah); if (!p) return;
+  const list = load(); snap = JSON.stringify(list);
+  list.push({ ...p, qty: 1 }); save(list);
+  animasi = true; render(); snack(p.nama + ' masuk keranjang');
+});
+
+document.getElementById('snackUndo').onclick = () => {
+  if (snap === null) return;
+  save(JSON.parse(snap)); snap = null;
+  document.getElementById('snack').classList.remove('on');
+  animasi = true; render();
+};
+
+render();
+</script>
+</html>

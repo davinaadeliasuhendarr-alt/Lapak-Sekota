@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.dataset.tema = localStorage.getItem("ls_tema") || "terang";</script>
+<title>Pesanan | Lapak Sekota</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.phead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.phead .back{flex:none;width:38px;height:38px;margin:0;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:20px;line-height:1}
+.phead h1{font-size:21px}
+.phead .sub{margin:2px 0 0}
+.ringkas{background:linear-gradient(135deg,#3F6B5E,#6A917F);color:#fff;border-radius:20px;padding:16px;margin-bottom:6px}
+.ringkas p{font:600 13px/1.4 var(--serif)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{border:0;border-radius:14px;background:rgba(255,255,255,.16);color:#fff;padding:10px 6px;text-align:center;cursor:pointer;font-family:var(--f)}
+.stat:hover{background:rgba(255,255,255,.26)}
+.stat b{display:block;font-size:20px;line-height:1.1}
+.stat small{color:rgba(255,255,255,.85);font-size:10.5px}
+[data-tema="gelap"] .phead .back{background:#22312B}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;margin:12px -20px 10px;padding:8px 20px 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 12px var(--f);padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.tab.on{background:var(--g);border-color:var(--g);color:#fff}
+.tab i{font-style:normal;font-size:10px;font-weight:700;background:var(--sel);color:var(--g);border-radius:99px;padding:1px 6px;margin-left:6px}
+.tab.on i{background:rgba(255,255,255,.22);color:#fff}
+.st{flex:none;font-size:10.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--sel);color:var(--g)}
+.st.bayar{background:#FBEFD9;color:#9A6A12}
+.st.terima{background:#E3EEF8;color:#2F5E8C}
+.st.retur{background:#F8E6E1;color:#A5473B}
+.toko{margin:12px 0 6px;font-weight:700}
+.det{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.det .row+.row{margin-top:8px}
+.acts{display:flex;gap:8px;margin-top:14px}
+.acts .btn{margin:0;padding:10px;font-size:12px;flex:1}
+.acts .btn.sim{flex:none;width:auto;background:transparent;border:1px dashed var(--line);color:var(--mute);font-weight:500}
+[data-tema="gelap"] .tab{background:#22312B}
+[data-tema="gelap"] .st.bayar{background:#4A4332;color:#E7D8BE}
+[data-tema="gelap"] .st.terima{background:#233644;color:#9CC4E8}
+[data-tema="gelap"] .st.retur{background:#4A2B27;color:#F0A89E}
+</style>
+<main class="app">
+  <header class="phead">
+    <a class="back" href="../index.html" aria-label="Kembali ke beranda">‹</a>
+    <div class="grow"><h1>Pesanan Saya</h1><p class="sub">Kelola dan pantau semua pesananmu di sini.</p></div>
+  </header>
+
+  <section class="ringkas" aria-label="Ringkasan pesanan">
+    <p>Pesananmu, perjalanan belanja lokalmu. Terima kasih sudah mendukung UMKM sekitar!</p>
+    <div class="stats">
+      <button type="button" class="stat" data-tab="bayar"><b id="sBayar">0</b><small>Perlu dibayar</small></button>
+      <button type="button" class="stat" data-tab="terima"><b id="sTerima">0</b><small>Dalam perjalanan</small></button>
+      <button type="button" class="stat" data-tab="semua"><b id="sSemua">0</b><small>Semua pesanan</small></button>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="list"></div>
+</main>
+<nav class="tabbar" id="tabbar" data-on="pesanan"></nav>
+<script src="../js/app.js"></script>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const rp = n => "Rp" + n.toLocaleString("id-ID");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const KUNCI = "daftar_pesanan";   // tersimpan di localStorage sebagai ls_daftar_pesanan
+  const lalu = menit => new Date(Date.now() - menit * 60000).toISOString();
+
+  // DATA CONTOH: dipakai kalau belum ada pesanan tersimpan.
+  // status: bayar | kirim | terima | selesai | retur   (retur punya tahap: diajukan | diproses | selesai)
+  const CONTOH = [
+    { id: "LS-2026-93179", waktu: lalu(30), status: "terima", kirim: "Kurir ekspres", bayar: "QRIS", ongkir: 12000,
+      toko: [{ nama: "Bu Sari", item: [{ nama: "Kopi gayo 250 g", harga: 52200, qty: 1, foto: "kopi-gayo.jpg" }] },
+             { nama: "Dapur Mina", item: [{ nama: "Keripik tempe pedas", harga: 22000, qty: 1, foto: "keripik-tempe.jpg" }] }] },
+    { id: "LS-2026-98766", waktu: lalu(45), status: "kirim", kirim: "Kurir lokal", bayar: "QRIS", ongkir: 5000,
+      toko: [{ nama: "Bu Sari", item: [{ nama: "Kopi gayo 250 g", harga: 52200, qty: 1, foto: "kopi-gayo.jpg" }] }] },
+    { id: "LS-2026-91204", waktu: lalu(90), status: "bayar", kirim: "Kurir lokal", bayar: "Transfer bank", ongkir: 5000,
+      toko: [{ nama: "Dapur Mina", item: [{ nama: "Keripik tempe pedas", harga: 22000, qty: 2, foto: "keripik-tempe.jpg" }] }] },
+    { id: "LS-2026-87455", waktu: lalu(3000), status: "selesai", kirim: "Kurir lokal", bayar: "QRIS", ongkir: 5000,
+      toko: [{ nama: "Batik Ratna", item: [{ nama: "Batik tulis syal", harga: 185000, qty: 1, foto: "batik-syal.jpg" }] }] },
+    { id: "LS-2026-84021", waktu: lalu(6000), status: "retur", retur: "diproses", kirim: "Kurir lokal", bayar: "COD", ongkir: 5000,
+      toko: [{ nama: "Gerabah Tanti", item: [{ nama: "Mangkuk gerabah", harga: 45000, qty: 1, foto: "mangkuk.jpg" }] }] }
+  ];
+
+  let data = S.get(KUNCI, []);
+if (!Array.isArray(data)) data = [];
+// ambil pesanan sungguhan dari Checkout (ditulis oleh 10-pesanan-dibuat.html)
+const riwayat = S.get("riwayat_pesanan", []);
+const batalId = new Set(riwayat.filter(r => r.batal).map(r => r.id));
+data = data.filter(o => !batalId.has(o.id));
+const sudah = new Set(data.map(o => o.id));
+riwayat.filter(r => !r.batal && !sudah.has(r.id)).forEach(r => data.push({
+  id: r.id, waktu: r.waktu, status: "kirim", kirim: r.kirim, bayar: r.bayar, ongkir: r.ongkir || 0,
+  toko: r.toko.map(t => ({ nama: t.nama, item: t.items.map(i => ({ nama: i.nama, harga: i.harga, qty: i.qty, foto: i.foto })) }))
+}));
+S.set(KUNCI, data);
+
+  const TABS = [["semua", "Semua"], ["bayar", "Perlu dibayar"], ["kirim", "Untuk dikirim"], ["terima", "Akan diterima"], ["retur", "Pengembalian"]];
+  let tab = location.hash.slice(1);
+  if (!TABS.some(t => t[0] === tab)) tab = "semua";
+
+  const TAHAP = ["diajukan", "diproses", "selesai"];
+  const label = o => {
+    if (o.status === "bayar") return "Menunggu pembayaran";
+    if (o.status === "kirim") return "Disiapkan penjual";
+    if (o.status === "terima") return "Dalam pengiriman";
+    if (o.status === "selesai") return "Selesai";
+    return "Pengembalian " + (o.retur || "diajukan");
+  };
+  const sub = o => o.toko.reduce((a, t) => a + t.item.reduce((x, i) => x + i.harga * i.qty, 0), 0);
+
+  function aksi(o) {
+    const b = (a, teks, kelas) => `<button type="button" class="btn ${kelas || ""}" data-aksi="${a}">${teks}</button>`;
+    if (o.status === "bayar")   return b("bayar", "Bayar sekarang") + b("batal", "Batalkan", "o");
+    if (o.status === "kirim")   return b("batal", "Batalkan pesanan", "o") + b("kirim", "Simulasi: dikirim", "sim");
+    if (o.status === "terima")  return `<a class="btn o" href="10-pesanan-dibuat.html">Lacak pesanan</a>` + b("terima", "Pesanan diterima");
+    if (o.status === "selesai") return `<a class="btn o" href="../index.html">Beli lagi</a>` + b("retur", "Ajukan pengembalian", "o");
+    return o.retur === "selesai" ? "" : b("lanjut", "Simulasi: lanjut tahap", "sim");
+  }
+
+  function kartu(o) {
+    const waktu = new Date(o.waktu).toLocaleString("id-ID", { dateStyle: "long", timeStyle: "short" });
+    let n = 0;
+    const toko = o.toko.map(t => `<div class="toko">${esc(t.nama)}</div>` + t.item.map(i => `
+      <div class="row"><span class="foto ${["", "c2", "c3", "c4"][n++ % 4]}"><img src="../assets/img/${esc(i.foto || "")}" alt="" onerror="this.remove()"></span>
+      <div class="grow"><b>${esc(i.nama)}</b><br><small>${i.qty} x ${rp(i.harga)}</small></div><b>${rp(i.harga * i.qty)}</b></div>`).join("")).join("");
+    const tahap = o.status === "retur" ? (() => {
+      const r = TAHAP.indexOf(o.retur || "diajukan");
+      return `<div class="step" style="margin-top:12px"><span class="on">Diajukan</span><span class="${r >= 1 ? "on" : ""}">Diproses</span><span class="${r >= 2 ? "on" : ""}">Selesai</span></div>`;
+    })() : "";
+    const a = aksi(o);
+    return `<div class="card" data-id="${esc(o.id)}">
+      <div class="row"><div><b>Pesanan ${esc(o.id)}</b><br><small>${waktu}</small></div><span class="st ${o.status}">${label(o)}</span></div>
+      ${toko}${tahap}
+      <div class="det">
+        <div class="row"><small>Pengiriman</small><b>${esc(o.kirim)}</b></div>
+        <div class="row"><small>Pembayaran</small><b>${esc(o.bayar)}</b></div>
+        <div class="row"><small>Total pembayaran</small><b>${rp(sub(o) + o.ongkir)}</b></div>
+      </div>
+      ${a ? `<div class="acts">${a}</div>` : ""}
+    </div>`;
+  }
+
+  function render() {
+    el("sBayar").textContent = data.filter(o => o.status === "bayar").length;
+    el("sTerima").textContent = data.filter(o => o.status === "terima").length;
+    el("sSemua").textContent = data.length;
+    el("tabs").innerHTML = TABS.map(([k, nama]) => {
+      const jml = k === "semua" ? data.length : data.filter(o => o.status === k).length;
+      return `<button type="button" class="tab${k === tab ? " on" : ""}" role="tab" aria-selected="${k === tab}" data-tab="${k}">${nama}<i>${jml}</i></button>`;
+    }).join("");
+    const daftar = data.filter(o => tab === "semua" || o.status === tab).sort((x, y) => new Date(y.waktu) - new Date(x.waktu));
+    el("list").innerHTML = daftar.length ? daftar.map(kartu).join("")
+      : `<div class="card"><p class="m">Belum ada pesanan di tab ini.</p><a class="btn s y" href="../index.html">Belanja dulu</a></div>`;
+  }
+
+  // tab di bawah dan tombol di kartu hijau sama-sama memakai data-tab
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-tab]"); if (!t) return;
+    tab = t.dataset.tab; history.replaceState(null, "", "#" + tab); render();
+    el("tabs").scrollIntoView({ block: "nearest" });
+  });
+
+  el("list").addEventListener("click", e => {
+    const b = e.target.closest("[data-aksi]"); if (!b) return;
+    const o = data.find(x => x.id === b.closest(".card").dataset.id); if (!o) return;
+    const a = b.dataset.aksi;
+    if (a === "bayar") { o.status = "kirim"; toast("Pembayaran berhasil. Pesanan disiapkan penjual."); }
+    else if (a === "batal") { if (!confirm("Batalkan pesanan ini?")) return; data = data.filter(x => x !== o); toast("Pesanan dibatalkan"); }
+    else if (a === "kirim") { o.status = "terima"; toast("Pesanan dalam pengiriman"); }
+    else if (a === "terima") { o.status = "selesai"; toast("Pesanan selesai. Terima kasih sudah belanja lokal!"); }
+    else if (a === "retur") { if (!confirm("Ajukan pengembalian untuk pesanan ini?")) return; o.status = "retur"; o.retur = "diajukan"; tab = "retur"; history.replaceState(null, "", "#retur"); toast("Pengembalian diajukan"); }
+    else if (a === "lanjut") { o.retur = o.retur === "diajukan" ? "diproses" : "selesai"; toast("Pengembalian " + o.retur); }
+    S.set(KUNCI, data); render();
+  });
+
+  render();
+})();
+</script>

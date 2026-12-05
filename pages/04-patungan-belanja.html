@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patungan Belanja | Lapak Sekota</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+:root{--pink:#F8E8EB;--pink2:#F0D5DA;--pinkd:#B8667A}
+.hero3{position:relative;overflow:hidden;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.09) 1px,transparent 0) 0 0/14px 14px,linear-gradient(135deg,#2F574B,#6A917F);color:#fff;border-radius:22px;padding:18px;margin:6px 0 14px}
+.hero3::after{content:"";position:absolute;right:-34px;top:-34px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero3 h2{font:700 20px/1.25 var(--serif);margin:0 0 6px;position:relative;z-index:1}
+.hero3 p{font-size:12px;line-height:1.5;color:rgba(255,255,255,.9);position:relative;z-index:1}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+.steps div{background:rgba(255,255,255,.15);border-radius:14px;padding:10px;font-size:10.5px;line-height:1.35}
+.steps b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--g);font-size:11px;margin-bottom:6px}
+.hemat{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FCF1F3,#F8E8EB);border:1px solid var(--pink2);border-radius:18px;padding:12px 16px;margin-bottom:14px}
+.hemat b{font:700 24px var(--serif);color:var(--pinkd);font-variant-numeric:tabular-nums}
+.hemat .pc{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--pinkd);color:#fff;font:700 15px var(--serif)}
+.tabs2{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:12px}
+.tabs2 a{flex:1;text-align:center;padding:9px;border-radius:99px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none;transition:background .2s,color .2s}
+.tabs2 a.on{background:var(--g);color:#fff}
+.tools{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.chips{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:600;color:var(--mute);text-decoration:none}
+.chips a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tools select{width:auto;margin:0;padding:8px 10px;font-size:11.5px;border-radius:99px}
+/* kartu tiket */
+.pt{position:relative;background:#fff;border:1px solid #EFEBE4;border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:0 6px 22px rgba(39,51,47,.07)}
+.pt:not(.still){animation:naik .45s both}
+.pt.full{border-color:#E9C9A0;box-shadow:0 6px 22px rgba(169,105,30,.14)}
+@keyframes naik{from{opacity:0;transform:translateY(10px)}}
+.pt-top{display:flex;gap:12px;align-items:center}
+.pt-top .foto{position:relative;width:56px;height:56px;border-radius:14px;flex:none}
+.pt-top .foto img{border-radius:14px}
+.disc{position:absolute;left:-6px;bottom:-6px;background:var(--pinkd);color:#fff;font:700 10px var(--f);padding:3px 7px;border-radius:99px;border:2px solid #fff}
+.pt-top b{font-size:14px}
+.st{display:inline-block;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;background:var(--sel);color:var(--g);white-space:nowrap}
+.st.penuh{background:#FCE9D5;color:#A9691E}.st.tt{background:#FBEAE7;color:#B04A3F}.st.ok{background:var(--pink);color:var(--pinkd)}
+.harga2{display:flex;align-items:baseline;gap:8px;margin:14px 0 10px;flex-wrap:wrap}
+.harga2 b{font:700 22px var(--serif)}.harga2 s{font-size:12px;color:var(--mute)}
+.hm{font-size:10px;font-weight:700;background:var(--pink);color:var(--pinkd);border-radius:99px;padding:3px 8px}
+.slot{display:flex;margin:12px 0 8px;flex-wrap:wrap;row-gap:6px}
+.slot i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--f);font-style:normal;background:var(--sel);color:var(--g);border:2px solid #fff;box-shadow:0 0 0 1px var(--line);margin-right:-4px}
+.slot i.me{background:var(--pink);color:var(--pinkd);animation:pop .4s}
+@keyframes pop{from{transform:scale(.4)}60%{transform:scale(1.2)}}
+.slot i.kosong{background:#fff;border:1.5px dashed #C9D3CE;box-shadow:none;color:#C9D3CE}
+.inf{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute);margin-top:6px}
+.cd{font-variant-numeric:tabular-nums}.cd.urg{color:#B04A3F;font-weight:700}
+.tear{position:relative;margin:14px -14px 8px;border-top:1.5px dashed #E3DDD2}
+.tear::before,.tear::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:1px solid #EFEBE4;box-sizing:border-box}
+.tear::before{left:-10px;clip-path:inset(0 0 0 50%)}
+.tear::after{right:-10px;clip-path:inset(0 50% 0 0)}
+.aksi{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.aksi .btn{margin:0;flex:1;padding:11px;font-size:12.5px;min-width:120px}
+.aksi .keluar{flex:none;min-width:0;color:var(--mute)}
+.demo{font-size:10.5px;color:var(--mute);text-align:center;margin-top:8px}
+select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font:13px var(--f);background:#fff;margin-bottom:8px}
+.ov{position:fixed;inset:0;background:rgba(20,30,27,.5);display:none;align-items:flex-end;justify-content:center;z-index:80}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:390px;border-radius:24px 24px 0 0;padding:20px;max-height:90vh;overflow:auto;animation:sheetUp .3s}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
+.sheet h2{font-size:15px;margin:0}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.qty2{display:flex;align-items:center;justify-content:center;gap:18px;margin:12px 0}
+.qty2 a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:18px;color:var(--ink);text-decoration:none}
+.qty2 b{font:700 22px var(--serif);min-width:24px;text-align:center}
+a:focus-visible,select:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main class="app">
+<h1>Patungan Belanja</h1><p class="sub">Gabung pesanan, harga turun 10% saat target penuh</p>
+
+<div class="hero3">
+  <h2>Belanja bareng tetangga, hemat bareng</h2>
+  <p>Patungan artinya beberapa orang membeli produk yang sama dari satu toko. Kalau jumlah orangnya terpenuhi, harga turun 10% dan ongkir dibagi.</p>
+  <div class="steps">
+    <div><b>1</b>Gabung patungan yang kamu mau</div>
+    <div><b>2</b>Tunggu target orang terpenuhi</div>
+    <div><b>3</b>Lanjut checkout dengan harga patungan</div>
+  </div>
+</div>
+
+<div class="hemat"><span class="pc">%</span><div class="grow"><small>Potensi hemat kamu</small><br><b id="hemat">Rp0</b></div><small id="hematInfo" style="text-align:right"></small></div>
+
+<div class="tabs2"><a href="#" id="tTerbuka" data-tab="terbuka">Terbuka</a><a href="#" id="tSaya" data-tab="saya">Patungan saya</a></div>
+<div class="tools"><div class="chips" id="chips"></div>
+  <select id="urut" aria-label="Urutkan"><option value="def">Urutan awal</option><option value="hampir">Hampir penuh</option><option value="cepat">Segera berakhir</option><option value="hemat">Hemat terbesar</option></select></div>
+<div id="daftar"></div>
+
+<div class="card"><h2>Mulai patungan baru</h2>
+  <select id="fProduk" aria-label="Produk"></select>
+  <select id="fTarget" aria-label="Target orang"><option value="3">Target 3 orang</option><option value="4">Target 4 orang</option><option value="5" selected>Target 5 orang</option><option value="6">Target 6 orang</option></select>
+  <select id="fDurasi" aria-label="Durasi"><option value="1">Berlaku 1 hari</option><option value="2" selected>Berlaku 2 hari</option><option value="3">Berlaku 3 hari</option></select>
+  <small id="fInfo" style="display:block;margin-bottom:6px"></small>
+  <a class="btn y" href="#" data-act="mulai">Mulai patungan</a>
+</div>
+<small style="display:block;text-align:center">Peserta lain, jarak, dan batas waktu masih contoh. Tombol Demo hanya untuk simulasi.</small>
+</main>
+
+<div class="ov" id="mGabung"><div class="sheet" id="sheet"></div></div>
+<nav class="tabbar" id="tabbar" data-on="patungan"></nav>
+<script src="../js/app.js"></script>
+<script src="../js/produk.js"></script>
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+  const angka = s => +String(s).replace(/\D/g, "");
+  const JARAK = { "Bu Sari": "400 m", "Distro Kota": "900 m", "Dapur Mina": "1,2 km", "Alora Skin": "1,8 km", "Batik Ratna": "2,6 km", "Servis Jaya": "3,4 km", "Rotan Jaya": "4,5 km" };
+  const idToko = n => n.toLowerCase().replace(/\s+/g, "");
+  const POOL = ["N", "D", "S", "W", "H", "Y"];
+
+  // DATA CONTOH: ganti dengan patungan sungguhan. jam = lama patungan berlaku, terisi = peserta yang sudah ada.
+  const CONTOH = [
+    { id: "kopi",    produk: "Kopi gayo 250 g",     toko: { id: "busari", nama: "Bu Sari", jarak: "400 m" },      kat: "Minuman", foto: "kopi-gayo.jpg",     c: "",   normal: 58000, target: 5, terisi: 3, ongkir: 5000,  jam: 52, peserta: ["R", "A", "M"] },
+    { id: "keripik", produk: "Keripik tempe pedas", toko: { id: "dapurmina", nama: "Dapur Mina", jarak: "1,2 km" }, kat: "Makanan", foto: "keripik-tempe.jpg", c: "c2", normal: 22000, target: 4, terisi: 1, ongkir: 12000, jam: 20, peserta: ["T"] }
+  ];
+  const semua = () => [...CONTOH, ...S.get("pt_baru", [])];
+  const ikut = () => S.get("pt_ikut", {}), demo = () => S.get("pt_demo", {}), selesai = () => S.get("pt_selesai", {});
+  const batas = p => { const d = S.get("pt_deadline", {}); if (!d[p.id]) { d[p.id] = Date.now() + p.jam * 36e5; S.set("pt_deadline", d); } return d[p.id]; };
+  const hargaP = p => Math.round(p.normal * 0.9);
+  const terisi = p => p.terisi + (demo()[p.id] || 0) + (ikut()[p.id] ? 1 : 0);
+  const status = p => selesai()[p.id] ? "dipesan" : terisi(p) >= p.target ? "penuh" : Date.now() > batas(p) ? "berakhir" : "buka";
+  const sisa = ms => { const m = Math.max(0, Math.floor((ms - Date.now()) / 6e4)), h = Math.floor(m / 60), d = Math.floor(h / 24); return d ? d + " hari " + (h % 24) + " jam" : h ? h + " jam " + (m % 60) + " menit" : m + " menit"; };
+  const nama = () => ((user() || {}).nama || "Kamu").trim();
+  let tab = "terbuka", cur = null, qty = 1, kat = "Semua", urut = "def", ani = true;
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+  function kartu(p, i) {
+    const st = status(p), n = terisi(p), q = (ikut()[p.id] || {}).qty, kurang = Math.max(0, p.target - n);
+    const lbl = { buka: ["Terbuka", ""], penuh: ["Target terpenuhi", "penuh"], berakhir: ["Berakhir", "tt"], dipesan: ["Sudah dipesan", "ok"] }[st];
+    const huruf = [...p.peserta, ...Array.from({ length: demo()[p.id] || 0 }, (_, j) => POOL[j % POOL.length])];
+    const slot = Array.from({ length: p.target }, (_, j) => j < huruf.length ? `<i>${huruf[j]}</i>` : j < huruf.length + (ikut()[p.id] ? 1 : 0) ? `<i class="me">${esc(nama()[0].toUpperCase())}</i>` : `<i class="kosong">+</i>`).join("");
+    let aksi;
+    if (st === "dipesan") aksi = `<a class="btn o" href="10-pesanan-dibuat.html">Lihat pesanan</a>`;
+    else if (st === "penuh" && q) aksi = `<a class="btn" href="#" data-co="${p.id}">Lanjut ke checkout</a>`;
+    else if (st === "penuh") aksi = `<a class="btn o" href="#" style="opacity:.6">Target sudah penuh</a>`;
+    else if (st === "berakhir") aksi = `<a class="btn o" href="#" style="opacity:.6">Patungan berakhir</a>`;
+    else if (q) aksi = `<a class="btn o" href="#" data-ajak="${p.id}">Ajak tetangga</a><a class="btn o keluar" href="#" data-keluar="${p.id}">Keluar</a>`;
+    else aksi = `<a class="btn y" href="#" data-gabung="${p.id}">Gabung patungan</a>`;
+    return `<div class="pt${st === "penuh" ? " full" : ""}${ani ? "" : " still"}" style="animation-delay:${i * 70}ms">
+      <div class="pt-top"><span class="foto ${p.c}"><img src="../assets/img/${p.foto}" alt="" onerror="this.remove()"><span class="disc">-10%</span></span>
+        <div class="grow"><b>${esc(p.produk)}</b><br><small>${esc(p.toko.nama)} · ${esc(p.toko.jarak)}</small></div><span class="st ${lbl[1]}">${lbl[0]}</span></div>
+      <div class="harga2"><b>${rp(hargaP(p))}</b><s>${rp(p.normal)}</s><span class="hm">Hemat ${rp(p.normal - hargaP(p))}</span></div>
+      <div class="bar"><i style="width:${Math.min(100, n / p.target * 100)}%"></i></div>
+      <div class="slot">${slot}</div>
+      <div class="inf"><span><b style="color:var(--ink)">${n} dari ${p.target} orang</b>${kurang ? " · kurang " + kurang : ""}</span><span>Ongkir ${rp(p.ongkir)} / orang</span></div>
+      <div class="tear"></div>
+      <div class="inf"><span>${q ? "Kamu ikut ×" + q : "Belum bergabung"}</span><span${st === "buka" ? ` class="cd" data-end="${batas(p)}"` : ""}>${st === "buka" ? "Berakhir " + sisa(batas(p)) + " lagi" : st === "berakhir" ? "Waktu habis" : ""}</span></div>
+      ${st === "berakhir" && q ? `<div class="note" style="margin:10px 0 0">Target tidak tercapai, jadi kamu tidak dikenakan biaya.</div>` : ""}
+      <div class="aksi">${aksi}</div>
+      ${st === "buka" && q ? `<div class="demo"><a href="#" data-demo="${p.id}" style="color:var(--mute)">Demo: tambah satu peserta (simulasi)</a></div>` : ""}</div>`;
+  }
+
+  // angka hemat naik pelan, bukan loncat
+  function hitung(el, to) {
+    const from = +el.dataset.v || 0; el.dataset.v = to;
+    if (reduce || from === to) { el.textContent = rp(to); return; }
+    const t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / 700); el.textContent = rp(from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+
+  function render() {
+    const s = semua(), saya = s.filter(p => ikut()[p.id]), buka = s.filter(p => !ikut()[p.id] && status(p) !== "dipesan");
+    $("tTerbuka").textContent = "Terbuka (" + buka.length + ")"; $("tSaya").textContent = "Patungan saya (" + saya.length + ")";
+    $("tTerbuka").classList.toggle("on", tab === "terbuka"); $("tSaya").classList.toggle("on", tab === "saya");
+    const aktif = saya.filter(p => ["buka", "penuh", "dipesan"].includes(status(p)));
+    hitung($("hemat"), aktif.reduce((t, p) => t + (p.normal - hargaP(p)) * ikut()[p.id].qty, 0));
+    $("hematInfo").textContent = aktif.length ? aktif.length + " patungan aktif" : "Gabung patungan untuk mulai hemat";
+    let d = tab === "saya" ? saya : buka;
+    const cats = ["Semua", ...new Set(d.map(p => p.kat).filter(Boolean))];
+    if (!cats.includes(kat)) kat = "Semua";
+    $("chips").innerHTML = cats.map(c => `<a href="#" data-kat="${esc(c)}" class="${c === kat ? "on" : ""}">${esc(c)}</a>`).join("");
+    if (kat !== "Semua") d = d.filter(p => p.kat === kat);
+    const kunci = { hampir: p => p.target - terisi(p), cepat: p => batas(p), hemat: p => -(p.normal - hargaP(p)) };
+    if (kunci[urut]) d = [...d].sort((a, b) => kunci[urut](a) - kunci[urut](b));
+    $("daftar").innerHTML = d.length ? d.map(kartu).join("") : `<div class="card" style="text-align:center;padding:24px 16px"><b>${tab === "saya" ? "Kamu belum ikut patungan" : "Belum ada patungan terbuka"}</b><br><small>${tab === "saya" ? "Gabung salah satu patungan terbuka, atau mulai patungan baru di bawah." : "Mulai patungan baru di bawah, lalu ajak tetanggamu."}</small></div>`;
+    ani = false;
+  }
+
+  // hitung mundur jalan tiap detik tanpa menggambar ulang kartu
+  setInterval(() => {
+    for (const el of document.querySelectorAll(".cd")) {
+      const ms = +el.dataset.end - Date.now();
+      if (ms <= 0) { render(); return; }
+      const dt = Math.floor(ms / 1000);
+      el.textContent = "Berakhir " + (ms < 36e5 ? Math.floor(dt / 60) + ":" + String(dt % 60).padStart(2, "0") + " menit" : sisa(+el.dataset.end)) + " lagi";
+      el.classList.toggle("urg", ms < 108e5);
+    }
+  }, 1000);
+
+  function sheet() {
+    const p = cur, tot = hargaP(p) * qty + p.ongkir;
+    $("sheet").innerHTML = `<div class="ph"><h2>Gabung patungan</h2><a class="g b" style="font-size:11px" href="#" data-act="tutup">Tutup</a></div>
+      <div class="pt-top"><span class="foto ${p.c}" style="width:48px;height:48px"><img src="../assets/img/${p.foto}" alt="" onerror="this.remove()"></span><div class="grow"><b>${esc(p.produk)}</b><br><small>${esc(p.toko.nama)}</small></div></div>
+      <div class="qty2"><a href="#" data-q="-1">−</a><b>${qty}</b><a href="#" data-q="1">+</a></div>
+      <div class="row"><small>Harga patungan x ${qty}</small><b>${rp(hargaP(p) * qty)}</b></div>
+      <div class="row"><small>Ongkir per orang</small><b>${rp(p.ongkir)}</b></div>
+      <div class="row" style="padding-top:10px;border-top:1px dashed var(--line);margin-top:10px"><b>Perkiraan total</b><b style="font-size:16px">${rp(tot)}</b></div>
+      <small style="display:block;margin:10px 0">Kamu belum membayar sekarang. Pembayaran dilakukan di checkout setelah target orang terpenuhi. Kalau target tidak tercapai, tidak ada biaya.</small>
+      <a class="btn" href="#" data-act="yaGabung">Gabung sekarang</a>`;
+  }
+  const tutup = () => $("mGabung").classList.remove("on");
+
+  // form mulai patungan
+  const PR = typeof PRODUK !== "undefined" ? PRODUK : [];
+  $("fProduk").innerHTML = PR.length ? PR.map((p, i) => `<option value="${i}">${esc(p.nama)} · ${esc(p.penjual)} · ${esc(p.harga)}</option>`).join("") : `<option value="">Produk belum tersedia</option>`;
+  const info = () => { const p = PR[$("fProduk").value]; $("fInfo").textContent = p ? "Harga patungan " + rp(angka(p.harga) * 0.9) + " per item (hemat 10%). Ongkir sekitar " + rp(Math.ceil(15000 / +$("fTarget").value / 500) * 500) + " per orang." : "Daftar produk belum termuat. Muat ulang halaman."; };
+  $("fProduk").onchange = info; $("fTarget").onchange = info; info();
+  $("urut").onchange = e => { urut = e.target.value; ani = true; render(); };
+
+  async function ajak(p) {
+    const teks = "Yuk patungan " + p.produk + " di Lapak Sekota! Harga jadi " + rp(hargaP(p)) + ", tinggal " + Math.max(0, p.target - terisi(p)) + " orang lagi.";
+    if (navigator.share) { try { await navigator.share({ title: "Patungan Belanja", text: teks }); return; } catch (e) {} }
+    try { await navigator.clipboard.writeText(teks); toast("Ajakan disalin, tinggal kirim ke tetanggamu"); } catch (e) { toast("Gagal menyalin ajakan"); }
+  }
+
+  document.addEventListener("click", e => {
+    if (e.target.classList.contains("ov")) return tutup();
+    const a = e.target.closest("[data-tab],[data-kat],[data-keluar],[data-gabung],[data-q],[data-act],[data-co],[data-ajak],[data-demo]");
+    if (!a) return;
+    e.preventDefault();
+    const d = a.dataset;
+    if (d.tab) { tab = d.tab; kat = "Semua"; ani = true; render(); }
+    else if (d.kat) { kat = d.kat; ani = true; render(); }
+    else if (d.keluar) { const m = ikut(); delete m[d.keluar]; S.set("pt_ikut", m); render(); toast("Kamu keluar dari patungan ini"); }
+    else if (d.gabung) { cur = semua().find(x => x.id === d.gabung); qty = 1; sheet(); $("mGabung").classList.add("on"); }
+    else if (d.q) { qty = Math.min(5, Math.max(1, qty + +d.q)); sheet(); }
+    else if (d.act === "tutup") tutup();
+    else if (d.act === "yaGabung") { const m = ikut(); m[cur.id] = { qty, waktu: Date.now() }; S.set("pt_ikut", m); tutup(); tab = "saya"; kat = "Semua"; ani = true; render(); toast("Kamu bergabung di patungan ini"); }
+    else if (d.ajak) ajak(semua().find(x => x.id === d.ajak));
+    else if (d.demo) { const m = demo(), p = semua().find(x => x.id === d.demo); if (terisi(p) < p.target) { m[p.id] = (m[p.id] || 0) + 1; S.set("pt_demo", m); } render(); }
+    else if (d.co) {
+      const p = semua().find(x => x.id === d.co), q = ikut()[p.id].qty;
+      S.set("checkout_patungan", { id: p.id, produk: p.produk, toko: p.toko, foto: p.foto, c: p.c || "", qty: q, hargaPatungan: hargaP(p), hargaNormal: p.normal, ongkir: p.ongkir, hemat: (p.normal - hargaP(p)) * q });
+      location.href = "09-checkout.html";
+    }
+    else if (d.act === "mulai") {
+      const pr = PR[$("fProduk").value]; if (!pr) return toast("Pilih produk dulu");
+      const target = +$("fTarget").value, hari = +$("fDurasi").value, id = "baru" + Date.now();
+      const p = { id, produk: pr.nama, toko: { id: idToko(pr.penjual), nama: pr.penjual, jarak: JARAK[pr.penjual] || "-" }, kat: pr.kategori, foto: pr.foto, c: "", normal: angka(pr.harga), target, terisi: 0, ongkir: Math.ceil(15000 / target / 500) * 500, jam: hari * 24, peserta: [] };
+      S.set("pt_baru", [...S.get("pt_baru", []), p]); const m = ikut(); m[id] = { qty: 1, waktu: Date.now() }; S.set("pt_ikut", m);
+      tab = "saya"; kat = "Semua"; ani = true; render(); toast("Patungan dimulai, ajak tetanggamu"); window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") tutup(); });
+  render(); setInterval(render, 60000);
+})();
+</script>

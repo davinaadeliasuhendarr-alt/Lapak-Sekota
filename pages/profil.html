@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil | Lapak Sekota</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#3E6D61;--ink:#1F2A27;--mute:#6B7873;--line:#E1DDD5;--page:#ECE9E3;--col:#F7F5F1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink)}
+.col{width:min(100%,390px);min-height:100vh;margin:0 auto;background:var(--col);padding:20px 20px 32px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.top b{font:700 22px "Fraunces",Georgia,serif}
+.back{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:22px;line-height:1}
+.hero{text-align:center;margin-bottom:18px}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--brand) center/cover;color:#fff;display:grid;place-items:center;font:700 34px "Fraunces",Georgia,serif;margin:0 auto 10px;cursor:pointer}
+.hero h1{font:700 24px "Fraunces",Georgia,serif;margin:0}
+.hero p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.card{background:#fff;border-radius:24px;padding:22px;box-shadow:0 6px 24px rgba(31,42,39,.07);display:grid;gap:12px;margin-bottom:14px}
+.card h2{margin:0;font-size:16px}
+label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+input{width:100%;border:1px solid var(--line);border-radius:18px;padding:15px 18px;font:inherit;background:#fff;color:var(--ink)}
+input:focus{outline:2px solid var(--brand);outline-offset:1px}
+input:disabled{background:var(--col);color:var(--mute)}
+button{border:0;border-radius:99px;padding:15px;font-weight:700;font-size:16px;font-family:inherit;background:var(--brand);color:#fff;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.out{width:100%;background:#fff;color:#B04A3F;border:1px solid var(--line)}
+.hint{margin:-4px 0 0 6px;font-size:13px;color:var(--mute)}
+.msg{display:none;margin:0;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;text-align:center}
+.msg.err{display:block;background:#FBEAE7;color:#B04A3F}
+.msg.ok{display:block;background:#EAF1ED;color:var(--brand)}
+/* tombol foto */
+.fotoAksi{display:flex;gap:8px;justify-content:center;margin:12px 0 6px}
+.kecil{padding:9px 16px;font-size:13px}
+.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<main class="col">
+ <header class="top">
+  <a class="back" href="../index.html" aria-label="Kembali ke beranda">‹</a>
+  <b>Profil</b>
+ </header>
+
+ <section class="hero">
+  <div class="avatar" id="avatar" title="Ganti foto">?</div>
+  <input type="file" id="fotoInput" accept="image/*" hidden>
+  <h1 id="namaTampil">Nama</h1>
+  <p id="emailTampil">email</p>
+  <div class="fotoAksi">
+   <button type="button" class="kecil ghost" id="ubahFoto">Ubah foto</button>
+   <button type="button" class="kecil ghost" id="hapusFoto">Hapus foto</button>
+  </div>
+ </section>
+
+ <form class="card" id="formNama" novalidate>
+  <h2>Data diri</h2>
+  <p class="msg" id="msgNama"></p>
+  <label>Nama lengkap <input id="nama" type="text" autocomplete="name"></label>
+  <label>Email <input id="email" type="email" disabled></label>
+  <button type="submit">Simpan</button>
+ </form>
+
+ <form class="card" id="formPw" novalidate>
+  <h2>Ubah kata sandi</h2>
+  <p class="msg" id="msgPw"></p>
+  <input id="pwLama" type="password" inputmode="numeric" maxlength="8" placeholder="Kata sandi lama" autocomplete="current-password">
+  <input id="pwBaru" type="password" inputmode="numeric" maxlength="8" placeholder="Kata sandi baru (8 digit angka)" autocomplete="new-password">
+  <p class="hint">Kata sandi berupa 8 digit angka.</p>
+  <button type="submit">Ubah kata sandi</button>
+ </form>
+
+ <button class="out" id="keluar" type="button">Keluar</button>
+</main>
+
+<script>
+
+const ambil = (k, d) => {
+  try {
+    return JSON.parse(localStorage.getItem("ls_" + k)) ?? d;
+  } catch {
+    return d;
+  }
+};
+
+const $ = id => document.getElementById(id);
+
+const pesan = (id, t, ok = false) => {
+  const p = $(id);
+  p.textContent = t;
+  p.className = "msg " + (ok ? "ok" : "err");
+};
+
+const sesi = ambil("user", null) || {};
+
+if (!sesi.email) {
+  location.replace("login.html");
+}
+
+// MENAMPILKAN PROFIL
+function tampil() {
+  const nama = sesi.nama || "";
+  const foto = ambil("foto_" + sesi.email, null);
+
+  $("avatar").style.backgroundImage = foto
+    ? `url("${foto}")`
+    : "";
+
+  $("avatar").textContent = foto
+    ? ""
+    : (nama.trim()[0] || "?").toUpperCase();
+
+  $("namaTampil").textContent = nama;
+  $("emailTampil").textContent = sesi.email;
+  $("nama").value = nama;
+  $("email").value = sesi.email;
+}
+
+tampil();
+
+// TAMBAH DAN GANTI FOTO
+const pilih = () => $("fotoInput").click();
+
+$("avatar").onclick = pilih;
+$("ubahFoto").onclick = pilih;
+
+$("fotoInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    pesan("msgNama", "File harus berupa gambar.");
+    e.target.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    pesan("msgNama", "Ukuran foto maksimal 5 MB.");
+    e.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const img = new Image();
+
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const ukuran = 300;
+
+      canvas.width = ukuran;
+      canvas.height = ukuran;
+
+      const sisi = Math.min(img.width, img.height);
+      const x = (img.width - sisi) / 2;
+      const y = (img.height - sisi) / 2;
+
+      canvas.getContext("2d").drawImage(
+        img,
+        x, y, sisi, sisi,
+        0, 0, ukuran, ukuran
+      );
+
+      const foto = canvas.toDataURL("image/jpeg", 0.75);
+
+      try {
+        localStorage.setItem(
+          "ls_foto_" + sesi.email,
+          JSON.stringify(foto)
+        );
+
+        tampil();
+        pesan("msgNama", "Foto profil berhasil diperbarui!", true);
+
+      } catch (error) {
+        pesan("msgNama", "Penyimpanan penuh. Coba foto lain.");
+      }
+
+      e.target.value = "";
+    };
+
+    img.onerror = () => {
+      pesan("msgNama", "Foto gagal dibuka.");
+      e.target.value = "";
+    };
+
+    img.src = reader.result;
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// HAPUS FOTO
+$("hapusFoto").addEventListener("click", () => {
+  const foto = ambil("foto_" + sesi.email, null);
+
+  if (!foto) {
+    pesan("msgNama", "Belum ada foto profil.");
+    return;
+  }
+
+  if (!confirm("Yakin ingin menghapus foto profil?")) return;
+
+  localStorage.removeItem("ls_foto_" + sesi.email);
+
+  tampil();
+  pesan("msgNama", "Foto profil berhasil dihapus!", true);
+});
+
+// SIMPAN NAMA
+$("formNama").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const nama = $("nama").value.trim();
+
+  if (!nama) {
+    return pesan("msgNama", "Nama tidak boleh kosong.");
+  }
+
+  const users = ambil("users", []);
+  const user = users.find(x => x.email === sesi.email);
+
+  if (!user) {
+    return pesan("msgNama", "Akun tidak ditemukan. Silakan masuk lagi.");
+  }
+
+  user.nama = nama;
+
+  localStorage.setItem("ls_users", JSON.stringify(users));
+
+  sesi.nama = nama;
+
+  localStorage.setItem(
+    "ls_user",
+    JSON.stringify({
+      nama: nama,
+      email: sesi.email
+    })
+  );
+
+  tampil();
+  pesan("msgNama", "Perubahan profil berhasil disimpan!", true);
+});
+
+// UBAH KATA SANDI
+$("formPw").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const lama = $("pwLama").value;
+  const baru = $("pwBaru").value;
+
+  const users = ambil("users", []);
+  const user = users.find(x => x.email === sesi.email);
+
+  if (!user) {
+    return pesan("msgPw", "Akun tidak ditemukan.");
+  }
+
+  if (user.pw !== lama) {
+    return pesan("msgPw", "Kata sandi lama salah.");
+  }
+
+  if (!/^\d{8}$/.test(baru)) {
+    return pesan("msgPw", "Kata sandi baru harus 8 digit angka.");
+  }
+
+  user.pw = baru;
+
+  localStorage.setItem("ls_users", JSON.stringify(users));
+
+  $("pwLama").value = "";
+  $("pwBaru").value = "";
+
+  pesan("msgPw", "Kata sandi berhasil diubah!", true);
+});
+
+// KELUAR
+$("keluar").addEventListener("click", () => {
+  if (!confirm("Yakin ingin keluar dari akun?")) return;
+
+  localStorage.removeItem("ls_user");
+  location.href = "login.html";
+});
+
+</script>
+</body>
+</html>
